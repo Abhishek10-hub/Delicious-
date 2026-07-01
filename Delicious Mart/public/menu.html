@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products | Delicious Mart</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), #00d9a5);
+            padding: 50px 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Category Filter */
+        .category-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 5% 0;
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 0 20px;
+            scrollbar-width: none;
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-chip {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-chip:hover,
+        .category-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 184, 148, 0.3);
+        }
+
+        .category-chip i {
+            font-size: 1.1rem;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 5% 80px;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .menu-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        #resultCount {
+            font-size: 0.95rem;
+            color: var(--gray-text);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.3s;
+        }
+
+        .wishlist-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .wishlist-btn i {
+            font-size: 1rem;
+            color: #bbb;
+            transition: 0.3s;
+        }
+
+        .wishlist-btn:hover i,
+        .wishlist-btn.active i {
+            color: #ff3e6c;
+        }
+
+        .card-body {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-body h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .card-body .category-tag {
+            font-size: 0.8rem;
+            color: var(--gray-text);
+            margin-bottom: 10px;
+        }
+
+        .card-body .price {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .add-btn {
+            margin-top: auto;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--gray-text);
+        }
+
+        /* Loading */
+        .loading-spinner {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px;
+        }
+
+        .loading-spinner i {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .page-header {
+                padding: 35px 5%;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .product-card img {
+                height: 130px;
+            }
+
+            .card-body {
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card img {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Mobile Slide Menu -->
+    <div class="mobile-slide-menu" id="mobileSlideMenu">
+        <div class="mobile-menu-header">
+            <div class="menu-logo"><i class="fas fa-shopping-basket"></i> Delicious Mart</div>
+            <div class="mobile-menu-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></div>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="menu.html" class="active"><i class="fas fa-store"></i> All Products</a>
+            <a href="Other/Wishlist.html"><i class="far fa-heart"></i> Wishlist</a>
+            <a href="Other/Cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+            <a href="Other/Order.html"><i class="fas fa-receipt"></i> My Orders</a>
+            <a href="Other/Profile.html"><i class="fas fa-user"></i> Profile</a>
+            <a href="auth/login.html" id="mobileAuthLink"><i class="fas fa-sign-in-alt"></i> Login</a>
+        </nav>
+    </div>
+
+    <header class="header-container">
+        <nav class="navbar">
+            <div class="hamburger-menu" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <a href="index.html" class="logo">
+                <i class="fas fa-shopping-basket"></i> Delicious Mart
+            </a>
+
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="headerSearch" placeholder="Search products..."
+                    oninput="searchProducts(this.value)">
+            </div>
+
+            <div class="nav-options">
+                <div class="search-trigger" onclick="toggleMobileSearch()">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <a href="Other/Wishlist.html" class="icon-link">
+                    <i class="far fa-heart"></i>
+                    <span class="nav-text">Wishlist</span>
+                </a>
+
+                <a href="Other/Cart.html" class="icon-link">
+                    <div style="position:relative;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount" class="cart-badge">0</span>
+                    </div>
+                    <span class="nav-text">Cart</span>
+                </a>
+
+                <div id="authSection">
+                    <a href="auth/login.html" class="icon-link">
+                        <div class="desktop-auth">
+                            <button class="animated-button">
+                                <span class="text">Login</span>
+                                <span class="circle"></span>
+                                <svg viewBox="0 0 24 24" class="arr-1" fill="currentColor">
+                                    <path
+                                        d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="mobile-search-bar" id="mobileSearchBar">
+            <div class="mobile-search-input-box">
+                <i class="fas fa-search" style="color:#999;"></i>
+                <input type="text" id="mobileSearch" placeholder="Search products..."
+                    oninput="searchProducts(this.value)">
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1><i class="fas fa-store"></i> All Products</h1>
+        <p>Fresh groceries delivered to your doorstep</p>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="category-section">
+        <div class="category-scroll" id="categoryScroll">
+            <div class="category-chip active" onclick="filterCategory('all')">
+                <i class="fas fa-th-large"></i> All
+            </div>
+            <div class="category-chip" onclick="filterCategory('Vegetables')">
+                <i class="fas fa-carrot"></i> Vegetables
+            </div>
+            <div class="category-chip" onclick="filterCategory('Fruits')">
+                <i class="fas fa-apple-alt"></i> Fruits
+            </div>
+            <div class="category-chip" onclick="filterCategory('Dairy')">
+                <i class="fas fa-cheese"></i> Dairy
+            </div>
+            <div class="category-chip" onclick="filterCategory('Daily Essentials')">
+                <i class="fas fa-box"></i> Daily Essentials
+            </div>
+            <div class="category-chip" onclick="filterCategory('Bakery')">
+                <i class="fas fa-bread-slice"></i> Bakery
+            </div>
+            <div class="category-chip" onclick="filterCategory('Snacks')">
+                <i class="fas fa-cookie"></i> Snacks
+            </div>
+            <div class="category-chip" onclick="filterCategory('Beverages')">
+                <i class="fas fa-glass-water"></i> Beverages
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section">
+        <div class="menu-header">
+            <h2 id="categoryTitle">All Products</h2>
+            <span id="resultCount">Loading...</span>
+        </div>
+        <div class="menu-grid" id="menuGrid">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading products...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Delicious Mart</h3>
+                <p>Order fresh vegetables and daily essentials from your nearest store.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">All Products</a></li>
+                    <li><a href="Other/Cart.html">My Cart</a></li>
+                    <li><a href="Other/Wishlist.html">Wishlist</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="Other/Vegetables.html">Vegetables</a></li>
+                    <li><a href="Other/Fruits.html">Fruits</a></li>
+                    <li><a href="Other/Dairy.html">Dairy</a></li>
+                    <li><a href="Other/Bakery.html">Bakery</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Ahmedabad, Gujarat, India</p>
+                <p><i class="fas fa-envelope"></i> support@deliciousmart.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Delicious Mart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast-container"></div>
+
+    <script>
+        const API_URL = "http://localhost:3001/api";
+        let allProducts = [];
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileSlideMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Toggle Mobile Search
+        function toggleMobileSearch() {
+            const searchBar = document.getElementById('mobileSearchBar');
+            const searchInput = document.getElementById('mobileSearch');
+            if (searchBar.style.display === 'block') {
+                searchBar.style.display = 'none';
+            } else {
+                searchBar.style.display = 'block';
+                searchInput.focus();
+            }
+        }
+
+        // Update Cart Count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('martCart')) || [];
+            document.getElementById('cartCount').innerText = cart.length;
+        }
+        updateCartCount();
+
+        // Load Products from API
+        async function loadProducts() {
+            const grid = document.getElementById('menuGrid');
+            try {
+                const response = await fetch(`${API_URL}/products`);
+                if (response.ok) {
+                    allProducts = await response.json();
+                    renderProducts(allProducts);
+                } else {
+                    grid.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-circle"></i><h3>Error Loading Products</h3><p>Please try again later.</p></div>`;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                grid.innerHTML = `<div class="empty-state"><i class="fas fa-wifi"></i><h3>Connection Error</h3><p>Make sure the server is running.</p></div>`;
+            }
+        }
+
+        // Render Products
+        function renderProducts(items) {
+            const grid = document.getElementById('menuGrid');
+            const wishlist = JSON.parse(localStorage.getItem('martWishlist')) || [];
+
+            document.getElementById('resultCount').innerText = `${items.length} products found`;
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><i class="fas fa-search"></i><h3>No Products Found</h3><p>Try a different search or category.</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(item => {
+                const isWishlisted = wishlist.some(w => w.name === item.name);
+                return `
+                    <div class="product-card">
+                        <button class="wishlist-btn ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist('${item.name}', ${item.price}, '${item.image}', this)">
+                            <i class="${isWishlisted ? 'fas' : 'far'} fa-heart"></i>
+                        </button>
+                        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/300x200?text=Product'">
+                        <div class="card-body">
+                            <h3 title="${item.name}">${item.name}</h3>
+                            <span class="category-tag"><i class="fas fa-tag"></i> ${item.category || 'Grocery'}</span>
+                            <div class="price">₹${item.price}</div>
+                            <button class="add-btn" onclick="addToCart('${item.name}', ${item.price}, '${item.image}')">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Filter by Category
+        function filterCategory(category) {
+            currentCategory = category;
+
+            // Update active chip
+            document.querySelectorAll('.category-chip').forEach(chip => chip.classList.remove('active'));
+            event.target.closest('.category-chip').classList.add('active');
+
+            // Update header
+            document.getElementById('categoryTitle').innerText = category === 'all' ? 'All Products' : category;
+
+            applyFilters();
+        }
+
+        // Search Products
+        function searchProducts(query) {
+            searchQuery = query.toLowerCase();
+            applyFilters();
+        }
+
+        // Apply both category and search filters
+        function applyFilters() {
+            let filtered = allProducts;
+
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(item =>
+                    item.category && item.category.toLowerCase() === currentCategory.toLowerCase()
+                );
+            }
+
+            if (searchQuery) {
+                filtered = filtered.filter(item =>
+                    item.name.toLowerCase().includes(searchQuery) ||
+                    (item.category && item.category.toLowerCase().includes(searchQuery))
+                );
+            }
+
+            renderProducts(filtered);
+        }
+
+        // Add to Cart
+        function addToCart(name, price, image) {
+            let cart = JSON.parse(localStorage.getItem('martCart')) || [];
+            let existing = cart.find(i => i.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ name, price, image, qty: 1 });
+            }
+            localStorage.setItem('martCart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(`${name} added to cart!`, 'success');
+        }
+
+        // Toggle Wishlist
+        function toggleWishlist(name, price, image, btn) {
+            let wishlist = JSON.parse(localStorage.getItem('martWishlist')) || [];
+            const index = wishlist.findIndex(w => w.name === name);
+
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                btn.classList.remove('active');
+                btn.querySelector('i').className = 'far fa-heart';
+                showToast('Removed from wishlist');
+            } else {
+                wishlist.push({ name, price, image });
+                btn.classList.add('active');
+                btn.querySelector('i').className = 'fas fa-heart';
+                showToast('Added to wishlist ❤️', 'success');
+            }
+            localStorage.setItem('martWishlist', JSON.stringify(wishlist));
+        }
+
+        // Show Toast
+        function showToast(msg, type = 'info') {
+            let container = document.querySelector('.toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast-box ${type}`;
+            toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i> ${msg}`;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // Check Auth
+        function checkAuth() {
+            const user = JSON.parse(localStorage.getItem('martUser'));
+            const mobileAuthLink = document.getElementById('mobileAuthLink');
+            const authSection = document.getElementById('authSection');
+
+            if (user) {
+                if (mobileAuthLink) {
+                    mobileAuthLink.innerHTML = `<i class="fas fa-sign-out-alt"></i> Logout`;
+                    mobileAuthLink.href = '#';
+                    mobileAuthLink.onclick = () => { logout(); return false; };
+                }
+                if (authSection) {
+                    authSection.innerHTML = `
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <div class="desktop-auth" style="display:flex; align-items:center; gap:15px;">
+                                <a href="Other/Profile.html" style="font-weight: 600; color: #333; text-decoration:none;">
+                                    Hi, ${user.name.split(' ')[0]}
+                                </a>
+                                <button class="animated-button" onclick="logout()">
+                                    <span class="text">Logout</span>
+                                    <span class="circle"></span>
+                                    <svg viewBox="0 0 24 24" class="arr-1" fill="currentColor">
+                                        <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>`;
+                }
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('martUser');
+            window.location.reload();
+        }
+
+        // Initialize
+        checkAuth();
+        loadProducts();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | Delicious Food</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- ✅ FIX 1: UNIVERSAL RESET (Prevents Horizontal Scroll) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* This is the key fix */
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- ✅ FIX 2: LOCK BODY WIDTH --- */
+        html,
+        body {
+            width: 100%;
+            overflow-x: hidden;
+            /* Forces no left/right scroll */
+            background-color: #f4f5f8;
+            color: #1c1c1c;
+        }
+
+        .header-container {
+            background: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            /* Ensure header doesn't overflow */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ff5200;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- CART LAYOUT --- */
+        .cart-wrapper {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            width: 100%;
+            /* Ensure container fits */
+        }
+
+        /* Left Side: Items */
+        .cart-items-section {
+            flex: 2;
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #f9f9f9;
+            width: 100%;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+            /* Prevents image from squishing */
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-details h4 {
+            margin: 0 0 5px;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .item-details p {
+            margin: 0;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Quantity Controls */
+        .qty-control {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            width: 100px;
+            height: 35px;
+            flex-shrink: 0;
+            /* Keeps button size fixed */
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            width: 30px;
+            height: 100%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #ff5200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: #fff5eb;
+        }
+
+        .qty-number {
+            flex: 1;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .item-total-price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #333;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        /* Right Side: Bill & Checkout */
+        .cart-bill-section {
+            flex: 1;
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 100px;
+            width: 100%;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .bill-divider {
+            height: 1px;
+            background: #eee;
+            margin: 15px 0;
+        }
+
+        .bill-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #1c1c1c;
+            margin-top: 10px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #ff5200;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(255, 82, 0, 0.2);
+        }
+
+        .checkout-btn:hover {
+            background: #e04800;
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #eee;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .empty-state a {
+            color: #ff5200;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* --- ✅ PERFECT MOBILE RESPONSIVENESS --- */
+        @media(max-width: 768px) {
+            .cart-wrapper {
+                flex-direction: column;
+                /* Stack Items on top of Bill */
+                padding: 0 15px;
+                /* Add breathing room */
+                margin-top: 20px;
+                gap: 20px;
+            }
+
+            .cart-items-section,
+            .cart-bill-section {
+                width: 100%;
+                /* Force full width */
+                flex: none;
+                /* Disable flex resizing */
+                padding: 20px;
+                /* Adjust padding for mobile */
+            }
+
+            .cart-bill-section {
+                position: static;
+                /* Remove sticky behavior on mobile */
+                margin-bottom: 40px;
+            }
+
+            .cart-item {
+                gap: 12px;
+                /* Tighter gap for small screens */
+            }
+
+            /* Adjust item sizes for mobile to fit perfectly */
+            .item-img {
+                width: 60px;
+                height: 60px;
+            }
+
+            .item-details h4 {
+                font-size: 1rem;
+            }
+
+            .item-details p {
+                font-size: 0.8rem;
+            }
+
+            .qty-control {
+                width: 85px;
+                height: 32px;
+            }
+
+            /* Slightly smaller buttons */
+
+            .item-total-price {
+                font-size: 1rem;
+                min-width: auto;
+                /* Allow price to shrink if needed */
+                text-align: right;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-container">
+        <a href="../index.html" class="logo"><i class="fas fa-utensils"></i> Delicious Food</a>
+        <a href="../index.html" style="color:#555; text-decoration:none; font-weight:500;">
+            <i class="fas fa-arrow-left"></i> Menu
+        </a>
+    </header>
+
+    <div class="cart-wrapper" id="cartContent">
+    </div>
+
+    <script>
+        // ✅ 1. READS 'myCart' (Your Food Project Key)
+        let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+
+        function renderCart() {
+            const wrapper = document.getElementById('cartContent');
+
+            if (cart.length === 0) {
+                wrapper.innerHTML = `
+                    <div class="empty-state" style="width:100%;">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Looks like you haven't added anything yet.</p>
+                        <a href="../index.html">Go to Menu</a>
+                    </div>`;
+                return;
+            }
+
+            let itemsHtml = '';
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                let itemTotal = item.price * item.qty;
+                subtotal += itemTotal;
+                itemsHtml += `
+                    <div class="cart-item">
+                        <img src="${item.image}" class="item-img" onerror="this.src='https://via.placeholder.com/80'">
+                        <div class="item-details">
+                            <h4>${item.name}</h4>
+                            <p>₹${item.price} / item</p>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
+                            <span class="qty-number">${item.qty}</span>
+                            <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+                        </div>
+                        <div class="item-total-price">₹${itemTotal}</div>
+                    </div>
+                `;
+            });
+
+            const toPay = subtotal + 40 + 5; // Delivery + Platform
+
+            wrapper.innerHTML = `
+                <div class="cart-items-section">
+                    <div class="section-title">Order Items (${cart.length})</div>
+                    ${itemsHtml}
+                </div>
+
+                <div class="cart-bill-section">
+                    <div class="section-title">Bill Details</div>
+                    <div class="bill-row"><span>Item Total</span><span>₹${subtotal}</span></div>
+                    <div class="bill-row"><span>Delivery Fee</span><span>₹40</span></div>
+                    <div class="bill-row"><span>Platform Fee</span><span>₹5</span></div>
+                    <div class="bill-divider"></div>
+                    <div class="bill-total"><span>To Pay</span><span>₹${toPay}</span></div>
+                    
+                    <button class="checkout-btn" onclick="goCheckout(${toPay})">
+                        PROCEED TO CHECKOUT <i class="fas fa-arrow-right" style="margin-left:10px;"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function updateQty(index, change) {
+            if (cart[index].qty + change <= 0) { cart.splice(index, 1); }
+            else { cart[index].qty += change; }
+            localStorage.setItem('myCart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        // ✅ FUNCTION CORRECTED FOR FOOD PROJECT
+        function goCheckout(amount) {
+            const btn = document.querySelector('.checkout-btn');
+            const originalText = btn.innerHTML;
+            
+            // Interaction Lock
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Processing...`;
+            btn.style.opacity = '0.7';
+            btn.style.cursor = 'not-allowed';
+
+            // 1. Save Total
+            localStorage.setItem('cartTotal', amount);
+
+            // 2. Check Login using 'foodUser' key
+            const user = JSON.parse(localStorage.getItem('foodUser'));
+            
+            setTimeout(() => { // Simulate API check / loading
+                if (!user) {
+                    alert("Please login to proceed!");
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                    btn.style.opacity = '1';
+                    btn.style.cursor = 'pointer';
+                    window.location.href = "../auth/login.html";
+                    return;
+                }
+
+                // 3. Go to Address Page (Checkout)
+                window.location.href = "Check-out.html";
+            }, 600); // Small delay to show spinner
+        }
+
+        renderCart();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Delicious Food</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Delicious Food Orange Theme */
+        :root {
+            --primary: #ff5200;
+            --dark: #2d3436;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- 1. HEADER --- */
+        .header-container {
+            background: var(--white);
+            padding: 15px 5%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Back Button */
+        .back-btn {
+            padding: 8px 16px;
+            border: 1px solid #eee;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+        }
+
+        .back-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 4px 10px rgba(255, 82, 0, 0.1);
+            transform: translateX(-3px);
+        }
+
+        /* --- 2. PROGRESS STEPS --- */
+        .steps-container {
+            max-width: 600px;
+            margin: 30px auto 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            align-items: center;
+            color: #999;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .step.active {
+            color: var(--primary);
+        }
+
+        .step.active i {
+            background: rgba(255, 82, 0, 0.1);
+            padding: 5px;
+            border-radius: 50%;
+        }
+
+        .divider {
+            height: 2px;
+            width: 30px;
+            background: #eee;
+        }
+
+        /* --- 3. CHECKOUT FORM --- */
+        .checkout-wrapper {
+            max-width: 650px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .address-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+        }
+
+        .form-header {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-header h2 {
+            font-size: 1.6rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .form-header p {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* Inputs */
+        .input-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 14px;
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.3s;
+            color: #333;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            background: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 82, 0, 0.1);
+        }
+
+        .row-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Button */
+        .btn-proceed {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(255, 82, 0, 0.2);
+        }
+
+        .btn-proceed:hover {
+            background: #e64a00;
+            transform: translateY(-2px);
+        }
+
+        @media(max-width: 600px) {
+            .address-card {
+                padding: 25px 20px;
+            }
+
+            .row-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-container">
+        <nav class="navbar">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-utensils"></i> Delicious Food
+            </a>
+
+            <a href="Cart.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> <span>Back to Cart</span>
+            </a>
+        </nav>
+    </header>
+
+    <div class="steps-container">
+        <div class="step"><i class="fas fa-check"></i> Cart</div>
+        <div class="divider" style="background:var(--primary);"></div>
+        <div class="step active"><i class="fas fa-map-marker-alt"></i> Address</div>
+        <div class="divider"></div>
+        <div class="step">Payment</div>
+    </div>
+
+    <div class="checkout-wrapper">
+        <div class="address-card">
+            <div class="form-header">
+                <h2>Delivery Details</h2>
+                <p>Where should we deliver your delicious food?</p>
+            </div>
+
+            <form id="addressForm">
+                <div class="row-grid">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" pattern="[0-9]{10}" placeholder="Enter your phone number" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Flat / House No. / Building</label>
+                    <input type="text" id="house" placeholder="Enter your flat/house/building" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Area / Street / Landmark</label>
+                    <textarea id="street" rows="2" placeholder="Enter your area/street/landmark" required></textarea>
+                </div>
+
+                <div class="row-grid">
+                    <div class="input-group">
+                        <label>City</label>
+                        <input type="text" id="city" placeholder="Enter your city" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Pincode</label>
+                        <input type="text" id="pincode" placeholder="Enter your pincode" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-proceed">
+                    Proceed to Payment <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Check Login (using 'foodUser' key for Delicious Food project)
+        const user = JSON.parse(localStorage.getItem('foodUser'));
+        if (!user) {
+            alert("Please login first!");
+            window.location.href = "../auth/login.html";
+        } else {
+            // Auto-fill Name
+            document.getElementById('fullName').value = user.name;
+        }
+
+        document.getElementById('addressForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // 1. Gather Data
+            const address = {
+                name: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                house: document.getElementById('house').value,
+                street: document.getElementById('street').value,
+                city: document.getElementById('city').value,
+                pincode: document.getElementById('pincode').value
+            };
+
+            // 2. Format Address String
+            const fullAddress = `${address.house}, ${address.street}, ${address.city} - ${address.pincode}. Phone: ${address.phone}`;
+
+            // 3. Save to LocalStorage (Unique key for Food Project)
+            localStorage.setItem('foodDeliveryAddress', fullAddress);
+
+            // 4. Redirect to Payment Page
+            window.location.href = 'Payment.html';
+        });
+    </script>
+</body>
+
+</html>

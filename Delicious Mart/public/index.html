@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Mart | Grocery Delivery</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+
+
+    <div class="mobile-slide-menu" id="mobileSlideMenu">
+        <div class="mobile-menu-header">
+            <div class="menu-logo"><i class="fas fa-shopping-basket"></i> Delicious Mart</div>
+            <div class="mobile-menu-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></div>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+            <a href="menu.html"><i class="fas fa-store"></i> All Products</a>
+            <a href="Other/Wishlist.html"><i class="far fa-heart"></i> Wishlist</a>
+            <a href="Other/Cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+            <a href="Other/Order.html"><i class="fas fa-receipt"></i> My Orders</a>
+            <a href="Other/Profile.html"><i class="fas fa-user"></i> Profile</a>
+            <a href="auth/login.html" id="mobileAuthLink"><i class="fas fa-sign-in-alt"></i> Login</a>
+
+            <div style="border-top: 2px solid #eee; margin: 15px 20px; padding-top: 15px;">
+                <p style="font-size: 0.8rem; color: #999; margin-bottom: 10px; padding: 0 5px;">Switch Platform</p>
+            </div>
+            <a href="/Delicious Food/public/index.html"
+                style="background: linear-gradient(135deg, #ff8c00, #ff8c00); color: white; margin: 0 15px; border-radius: 12px; font-weight: 600;">
+                <i class="fas fa-utensils"></i> Delicious Food
+            </a>
+            <div style="border-top: 2px solid #eee; margin: 15px 20px 10px; padding-top: 15px;">
+                <p style="font-size: 0.8rem; color: #999; margin-bottom: 10px; padding: 0 5px;">Legal</p>
+            </div>
+            <a href="Other/T&C.html"><i class="fas fa-file-contract"></i> Terms & Conditions</a>
+            <a href="Other/Privacy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+            <a href="Other/Cookies.html"><i class="fas fa-cookie-bite"></i> Cookie Policy</a>
+            <a href="Other/Contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+
+            <div style="border-top: 2px solid #eee; margin: 15px 20px 10px; padding-top: 15px;">
+                <p style="font-size: 0.8rem; color: #999; margin-bottom: 10px; padding: 0 5px;">Contact</p>
+            </div>
+            <a href="#"><i class="fas fa-map-marker-alt"></i> Ahmedabad, Gujarat, India</a>
+            <a href="mailto:support@delicious.com"><i class="fas fa-envelope"></i> support@delicious.com</a>
+
+            <div style="display: flex; gap: 12px; padding: 20px 25px; justify-content: center;">
+                <a href="#"
+                    style="width: 40px; height: 40px; background: linear-gradient(135deg, #ffffff, #ffffff); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#"
+                    style="width: 40px; height: 40px; background: linear-gradient(135deg, #ffffff, #ffffff); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#"
+                    style="width: 40px; height: 40px; background: linear-gradient(135deg, #ffffff, #ffffff); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+
+            <!-- Copyright -->
+            <div style="text-align: center; padding: 15px 20px; background: #f9f9f9; font-size: 0.75rem; color: #888;">
+                © 2026 Delicious Mart. All rights reserved.
+            </div>
+        </nav>
+    </div>
+
+    <header class="header-container entrance-animate entrance-fade-down entrance-delay-1">
+        <nav class="navbar">
+            <div class="hamburger-menu" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <a href="/Delicious Mart/public/index.html" class="logo">
+                <i class="fas fa-shopping-basket"></i> Delicious Mart
+            </a>
+
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="headerSearch" placeholder="Search for milk, vegetables, fruits..."
+                    autocomplete="off">
+                <div class="search-suggestions" id="headerSuggestions"></div>
+            </div>
+
+            <div class="nav-options">
+                <a href="Other/Profile.html" class="search-trigger" id="mobileProfileBtn">
+                    <i class="fas fa-user"></i>
+                </a>
+
+                <a href="Other/Wishlist.html" class="icon-link">
+                    <i class="far fa-heart"></i>
+                    <span class="nav-text">Wishlist</span>
+                </a>
+
+                <a href="Other/Cart.html" class="icon-link">
+                    <div style="position:relative;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount" class="cart-badge">0</span>
+                    </div>
+                    <span class="nav-text">Cart</span>
+                </a>
+
+                <a href="Other/Order.html" class="icon-link">
+                    <i class="fas fa-receipt"></i>
+                    <span class="nav-text">Orders</span>
+                </a>
+
+                <a href="/Delicious Food/public/index.html" class="desktop-auth"
+                    style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; background: linear-gradient(135deg, #ff5200, #ff8c00); color: white; border-radius: 8px; font-size: 0.85rem; font-weight: 600; text-decoration: none; margin-right: 10px;">
+                    <i class="fas fa-utensils"></i> Food
+                </a>
+
+                <div id="authSection">
+                    <a href="auth/login.html" class="icon-link">
+                        <div class="desktop-auth">
+                            <button class="animated-button">
+                                <span class="text">Login</span>
+                                <span class="circle"></span>
+                                <svg viewBox="0 0 24 24" class="arr-1" fill="currentColor">
+                                    <path
+                                        d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="mobile-search-bar" id="mobileSearchBar">
+            <div class="mobile-search-input-box">
+                <i class="fas fa-search" style="color:#999;"></i>
+                <input type="text" id="mobileSearch" placeholder="Search grocery items...">
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-banner entrance-animate entrance-fade-scale entrance-delay-2">
+        <!-- Carousel Slides -->
+        <div class="hero-slide active"
+            style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1350&q=80');">
+        </div>
+        <div class="hero-slide"
+            style="background-image: url('https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=1350&q=80');">
+        </div>
+        <div class="hero-slide"
+            style="background-image: url('https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1350&q=80');">
+        </div>
+
+        <!-- Persistent Content Overlay -->
+        <div class="hero-overlay">
+            <h1>Delicious Mart</h1>
+            <p class="hero-tagline active" data-slide="0">Fresh Groceries Delivered in Minutes</p>
+            <p class="hero-tagline" data-slide="1">Farm Fresh Fruits & Vegetables</p>
+            <p class="hero-tagline" data-slide="2">Best Prices, Fastest Delivery</p>
+            <div class="search-location-bar">
+                <div class="location-input">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <select id="city-select">
+                        <option value="Ahmedabad">Ahmedabad</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Pune">Pune</option>
+                    </select>
+                </div>
+                <div class="divider"></div>
+                <div class="food-search-input">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="heroSearch" placeholder="Search for vegetables, fruits, dairy...">
+                </div>
+            </div>
+            <button class="gps-btn" onclick="useGPS()"><i class="fas fa-crosshairs"></i> Use Current Location</button>
+        </div>
+
+        <!-- Dot Indicators -->
+        <div class="hero-dots">
+            <button class="hero-dot active" data-slide="0"></button>
+            <button class="hero-dot" data-slide="1"></button>
+            <button class="hero-dot" data-slide="2"></button>
+        </div>
+    </section>
+
+    <section class="brands-section scroll-slide-left entrance-animate entrance-fade-up entrance-delay-3">
+        <h2>Top Categories for you</h2>
+        <div class="brands-grid stagger-children">
+
+            <a href="Other/Vegetables.html" class="brand-box">
+                <div class="brand-logo"><img src="https://cdn-icons-png.flaticon.com/512/2153/2153786.png"
+                        alt="Vegetables"></div>
+                <h3>Vegetables</h3><span>Fresh</span>
+            </a>
+
+            <a href="Other/Fruits.html" class="brand-box">
+                <div class="brand-logo"><img src="https://cdn-icons-png.flaticon.com/512/3194/3194591.png" alt="Fruits">
+                </div>
+                <h3>Fruits</h3><span>Organic</span>
+            </a>
+
+            <a href="Other/Dairy.html" class="brand-box">
+                <div class="brand-logo"><img src="https://cdn-icons-png.flaticon.com/512/2674/2674486.png" alt="Dairy">
+                </div>
+                <h3>Dairy</h3><span>Daily</span>
+            </a>
+
+            <a href="Other/Bakery.html" class="brand-box">
+                <div class="brand-logo"><img src="https://cdn-icons-png.flaticon.com/512/2553/2553691.png" alt="Bakery">
+                </div>
+                <h3>Bakery</h3><span>Fresh</span>
+            </a>
+
+            <a href="Other/Snacks.html" class="brand-box">
+                <div class="brand-logo"><img src="https://cdn-icons-png.flaticon.com/512/3050/3050158.png" alt="Snacks">
+                </div>
+                <h3>Snacks</h3><span>Tasty</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section
+        class="features-section scroll-zoom-in gradient-bg-subtle entrance-animate entrance-fade-up entrance-delay-4">
+        <h2>Why Choose Delicious Mart?</h2>
+        <p class="section-subtitle">We deliver quality and freshness right to your doorstep</p>
+        <div class="features-grid stagger-children">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                <h3>Farm Fresh</h3>
+                <p>100% organic produce sourced directly from local farms</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                <h3>Quick Delivery</h3>
+                <p>Get your groceries delivered within 10-30 minutes</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-tags"></i></div>
+                <h3>Best Prices</h3>
+                <p>Unbeatable prices with exclusive app-only deals</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Secure Payment</h3>
+                <p>100% safe & secure checkout with multiple payment options</p>
+            </div>
+        </div>
+    </section>
+
+    <section
+        class="mind-section scroll-slide-right gradient-bg-light entrance-animate entrance-fade-up entrance-delay-5">
+        <h2 style="display:flex; justify-content:space-between; align-items:center; gap: 20px;">
+            Daily Essentials
+            <span id="resultCount" style="font-size:1rem; font-weight:400; color:#777; white-space:nowrap;"></span>
+        </h2>
+
+        <div class="mind-grid" id="foodGrid">
+            <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-content">
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-btn"></div>
+                </div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-content">
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-btn"></div>
+                </div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-content">
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-btn"></div>
+                </div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-content">
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-btn"></div>
+                </div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-content">
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-btn"></div>
+                </div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-content">
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-btn"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pagination" class="pagination-container"></div>
+    </section>
+
+    <footer class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Delicious Mart</h3>
+                <p>Order fresh vegetables and daily essentials from your nearest store.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Other/Cart.html">My Cart</a></li>
+                    <li><a href="Other/Wishlist.html">Wishlist</a></li>
+                    <li><a href="Other/Order.html">My Orders</a></li>
+                    <li><a href="Other/Profile.html">My Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="Other/T&C.html">Terms & Conditions</a></li>
+                    <li><a href="Other/Privacy.html">Privacy Policy</a></li>
+                    <li><a href="Other/Contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Ahmedabad, Gujarat, India</p>
+                <p><i class="fas fa-envelope"></i> support@deliciousmart.com</p>
+            </div>
+    </footer>
+
+
+    <!-- SCROLL TO TOP -->
+    <button class="scroll-to-top" id="scrollToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <div class="toast-container"></div>
+
+    <script>
+        const API_URL = "http://localhost:3001/api";
+
+        let allFoodData = [];
+        let currentPage = 1;
+        const itemsPerPage = 6;
+        let currentFilteredItems = [];
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileSlideMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        const user = JSON.parse(localStorage.getItem('martUser'));
+        const authSection = document.getElementById('authSection');
+        const mobileAuthLink = document.getElementById('mobileAuthLink');
+        if (user && mobileAuthLink) {
+            mobileAuthLink.innerHTML = `<i class="fas fa-sign-out-alt"></i> Logout`;
+            mobileAuthLink.href = '#';
+            mobileAuthLink.onclick = () => { logout(); return false; };
+        }
+
+        if (user && authSection) {
+            authSection.innerHTML = `
+                <div style="display:flex; align-items:center; gap:15px;">
+                    <div class="desktop-auth" style="display:flex; align-items:center; gap:15px;">
+                        <a href="Other/Profile.html" style="font-weight: 600; color: #333; text-decoration:none;">
+                            Hi, ${user.name.split(' ')[0]}
+                        </a>
+                        <button class="animated-button" onclick="logout()">
+                            <span class="text">Logout</span>
+                            <span class="circle"></span>
+                            <svg viewBox="0 0 24 24" class="arr-1" fill="currentColor">
+                                <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+                            </svg>
+                            <svg viewBox="0 0 24 24" class="arr-2" fill="currentColor">
+                                <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <a href="Other/Profile.html" class="mobile-auth-icon">
+                        <i class="fas fa-user-circle" style="font-size: 1.6rem; color: #333;"></i>
+                    </a>
+                </div>`;
+        }
+
+        function logout() { localStorage.removeItem('martUser'); window.location.reload(); }
+
+        async function loadFoodItems() {
+            const grid = document.getElementById('foodGrid');
+            try {
+                const response = await fetch(`${API_URL}/products`);
+                if (response.ok) {
+                    allFoodData = await response.json();
+                    currentFilteredItems = allFoodData.filter(item =>
+                        item.category === 'Daily Essentials' || item.category === 'Dairy'
+                    );
+
+                    displayPage();
+                } else {
+                    grid.innerHTML = "<p style='width:100%; text-align:center; color:red;'>⚠️ Failed to load items.</p>";
+                }
+            } catch (error) {
+                grid.innerHTML = "<p style='width:100%; text-align:center; color:red;'>⚠️ Server Offline.</p>";
+            }
+        }
+
+        function renderMenu(items) {
+            const grid = document.getElementById('foodGrid');
+            const countLabel = document.getElementById('resultCount');
+            if (countLabel) countLabel.innerText = `${currentFilteredItems.length} items nearby`;
+
+            grid.innerHTML = '';
+
+            if (items.length === 0) {
+                grid.innerHTML = "<p style='width:100%; text-align:center; grid-column:1/-1; color:#777;'>No items found.</p>";
+                return;
+            }
+
+            items.forEach(food => {
+                grid.innerHTML += `
+                    <div class="mind-card">
+                        <button class="wishlist-btn" onclick="toggleWishlist('${food.name}', ${food.price}, '${food.image}')">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <img src="${food.image}" onerror="this.src='https://via.placeholder.com/260'">
+                        <div class="card-content">
+                            <h3 title="${food.name}">${food.name}</h3>
+                            <p class="item-price-tag">₹${food.price}</p>
+                            <button type="button" class="button-sm" onclick="addToCart('${food.name}', ${food.price}, '${food.image}')">
+                                <span class="btn-text">Add Item</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Pagination
+        function updatePagination() {
+            const totalPages = Math.ceil(currentFilteredItems.length / itemsPerPage);
+            const container = document.getElementById('pagination');
+
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = `
+                <button class="page-arrow" onclick="changePage(-1)" ${currentPage === 1 ? 'disabled style="background:#e0e0e0; cursor:not-allowed;"' : ''}>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <span class="page-info">Page ${currentPage} of ${totalPages}</span>
+                
+                <button class="page-arrow" onclick="changePage(1)" ${currentPage === totalPages ? 'disabled style="background:#e0e0e0; cursor:not-allowed;"' : ''}>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+        }
+
+        function displayPage() {
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            renderMenu(currentFilteredItems.slice(start, end));
+            updatePagination();
+        }
+
+        function changePage(direction) {
+            currentPage += direction;
+            displayPage();
+            document.querySelector('.mind-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateCartCount() { const cart = JSON.parse(localStorage.getItem('martCart')) || []; document.getElementById('cartCount').innerText = cart.length; }
+
+        function addToCart(name, price, image) {
+            let cart = JSON.parse(localStorage.getItem('martCart')) || [];
+            let existing = cart.find(i => i.name === name);
+            if (existing) existing.qty++; else cart.push({ name, price, image, qty: 1 });
+            localStorage.setItem('martCart', JSON.stringify(cart));
+            updateCartCount(); showToast(`${name} added!`, 'success');
+        }
+
+        function toggleWishlist(name, price, image) {
+            let wishlist = JSON.parse(localStorage.getItem('martWishlist')) || [];
+            if (wishlist.find(i => i.name === name)) showToast("Already in Wishlist");
+            else { wishlist.push({ name, price, image }); localStorage.setItem('martWishlist', JSON.stringify(wishlist)); showToast("Added to Wishlist", 'success'); }
+        }
+
+        function filterFood(e) {
+            const term = e.target.value.toLowerCase();
+            currentFilteredItems = allFoodData.filter(item => item.name.toLowerCase().includes(term) || (item.category && item.category.toLowerCase().includes(term)));
+            currentPage = 1; displayPage();
+        }
+
+        function showSuggestions(input, dropdown) {
+            const term = input.value.toLowerCase().trim();
+            if (term.length < 2) { dropdown.classList.remove('active'); return; }
+            const matches = allFoodData.filter(item => item.name.toLowerCase().includes(term) || (item.category && item.category.toLowerCase().includes(term))).slice(0, 6);
+            if (matches.length === 0) {
+                dropdown.innerHTML = '<div class="no-results"><i class="fas fa-search" style="margin-right:6px"></i>No items found</div>';
+            } else {
+                dropdown.innerHTML = matches.map(item => `
+                    <div class="suggestion-item" data-name="${item.name}">
+                        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/42'">
+                        <div class="suggestion-info">
+                            <div class="suggestion-name">${item.name}</div>
+                            <div class="suggestion-category">${item.category || ''}</div>
+                        </div>
+                        <div class="suggestion-price">₹${item.price}</div>
+                    </div>
+                `).join('');
+            }
+            dropdown.classList.add('active');
+
+            dropdown.querySelectorAll('.suggestion-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    input.value = el.dataset.name;
+                    dropdown.classList.remove('active');
+                    filterFood({ target: input });
+                    document.getElementById('foodGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+        }
+
+        function setupAutocomplete(inputId, dropdownId) {
+            const input = document.getElementById(inputId);
+            const dropdown = document.getElementById(dropdownId);
+            if (!input || !dropdown) return;
+            input.addEventListener('input', () => showSuggestions(input, dropdown));
+            input.addEventListener('keyup', filterFood);
+            input.addEventListener('focus', () => { if (input.value.trim().length >= 2) showSuggestions(input, dropdown); });
+            document.addEventListener('click', (e) => { if (!input.contains(e.target) && !dropdown.contains(e.target)) dropdown.classList.remove('active'); });
+        }
+
+        function showToast(msg, type = 'info') {
+            let container = document.querySelector('.toast-container');
+            if (!container) { container = document.createElement('div'); container.className = 'toast-container'; document.body.appendChild(container); }
+            const icons = { success: 'fa-check-circle', info: 'fa-info-circle', error: 'fa-exclamation-circle' };
+            const toast = document.createElement('div');
+            toast.className = `toast-box ${type}`;
+            toast.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i><span>${msg}</span><div class="toast-progress"></div>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3000);
+        }
+
+        function toggleMobileSearch() { const s = document.getElementById('mobileSearchBar'); s.style.display = s.style.display === 'block' ? 'none' : 'block'; }
+        function useGPS() { showToast("Fetching location...", "info"); }
+
+        setupAutocomplete('headerSearch', 'headerSuggestions');
+
+        if (document.getElementById('heroSearch')) document.getElementById('heroSearch').addEventListener('keyup', filterFood);
+        if (document.getElementById('mobileSearch')) document.getElementById('mobileSearch').addEventListener('keyup', filterFood);
+
+        loadFoodItems(); updateCartCount();
+
+        // Page Load Entrance Animations
+        document.addEventListener('DOMContentLoaded', () => document.body.classList.add('page-loaded'));
+        if (document.readyState !== 'loading') document.body.classList.add('page-loaded');
+
+        // Hero Carousel
+        (function () {
+            const slides = document.querySelectorAll('.hero-slide');
+            const taglines = document.querySelectorAll('.hero-tagline');
+            const dots = document.querySelectorAll('.hero-dot');
+            let current = 0;
+            const total = slides.length;
+
+            function goToSlide(index) {
+                slides[current].classList.remove('active');
+                taglines[current].classList.remove('active');
+                dots[current].classList.remove('active');
+                current = index;
+                slides[current].classList.add('active');
+                taglines[current].classList.add('active');
+                dots[current].classList.add('active');
+            }
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide)));
+            });
+
+            setInterval(() => goToSlide((current + 1) % total), 5000);
+        })();
+
+        // Scroll to top button
+        const scrollBtn = document.getElementById('scrollToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) scrollBtn.classList.add('visible');
+            else scrollBtn.classList.remove('visible');
+        });
+
+        // Fade-in on scroll
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.scroll-fade-up, .scroll-slide-left, .scroll-slide-right, .scroll-zoom-in, .stagger-children, .fade-in-section').forEach(el => fadeObserver.observe(el));
+
+
+    </script>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+        <div class="bottom-nav-inner">
+            <a href="index.html" class="bottom-nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="Other/Cart.html" class="bottom-nav-item">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="bottom-cart-badge" id="bottomCartCount">0</span>
+                <span>Cart</span>
+            </a>
+            <a href="#" class="bottom-nav-item" onclick="toggleMobileSearch(); return false;">
+                <i class="fas fa-search"></i>
+                <span>Search</span>
+            </a>
+            <a href="Other/Order.html" class="bottom-nav-item">
+                <i class="fas fa-receipt"></i>
+                <span>Orders</span>
+            </a>
+            <a href="menu.html" class="bottom-nav-item">
+                <i class="fas fa-store"></i>
+                <span>Menu</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        function updateBottomCartCount() {
+            const cart = JSON.parse(localStorage.getItem('martCart')) || [];
+            const badge = document.getElementById('bottomCartCount');
+            if (badge) {
+                const count = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+                badge.textContent = count;
+                badge.style.display = count > 0 ? 'flex' : 'none';
+            }
+        }
+        updateBottomCartCount();
+
+        const _origAddToCartMart = typeof addToCart === 'function' ? addToCart : null;
+        if (_origAddToCartMart) {
+            addToCart = function (name, price, image) {
+                _origAddToCartMart(name, price, image);
+                updateBottomCartCount();
+            };
+        }
+    </script>
+
+</body>
+
+</html>

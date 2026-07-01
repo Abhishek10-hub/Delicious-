@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Delicious Mart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <style>
+      :root {
+        --primary: #00b894;
+        --primary-light: #e0f2f1;
+        --secondary: #4318ff;
+        --success: #00b894;
+        --danger: #ff4d4d;
+        --warning: #fdcb6e;
+        --info: #0984e3;
+
+        --bg-body: #0b1437;
+        --bg-card: #111c44;
+        --bg-hover: #1a2755;
+        --text-main: #ffffff;
+        --text-light: #a3aed0;
+        --border: #2b3674;
+        --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.2);
+        --radius-card: 24px;
+        --radius-btn: 14px;
+      }
+
+      [data-theme="light"] {
+        --bg-body: #f4f7fe;
+        --bg-card: #ffffff;
+        --bg-hover: #f9faff;
+        --text-main: #2b3674;
+        --text-light: #a3aed0;
+        --border: #e0e5f2;
+        --shadow-card: 0 18px 40px rgba(112, 144, 176, 0.12);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      body {
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* LAYOUT */
+      .sidebar {
+        width: 280px;
+        background: var(--bg-card);
+        height: 100%;
+        padding: 40px 24px;
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid var(--border);
+        z-index: 10;
+      }
+
+      .main-content {
+        flex: 1;
+        padding: 40px;
+        overflow-y: auto;
+        position: relative;
+      }
+
+      /* SIDEBAR ITEMS */
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 50px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-left: 10px;
+        letter-spacing: -0.5px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 20px;
+        color: var(--text-light);
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: var(--radius-btn);
+        margin-bottom: 8px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .nav-item i {
+        font-size: 1.2rem;
+        width: 24px;
+        text-align: center;
+      }
+
+      .nav-item:hover {
+        background: var(--bg-hover);
+        color: var(--text-main);
+        transform: translateX(5px);
+      }
+
+      .nav-item.active {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 10px 20px rgba(0, 184, 148, 0.3);
+      }
+
+      .logout {
+        margin-top: auto;
+        color: var(--danger);
+        cursor: pointer;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-weight: 600;
+        border-radius: var(--radius-btn);
+      }
+
+      .logout:hover {
+        background: rgba(255, 77, 77, 0.1);
+        transform: translateX(5px);
+      }
+
+      /* HEADER */
+      .top-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .top-header h2 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: var(--bg-card);
+        padding: 10px 20px;
+        border-radius: 30px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .ui-switch {
+        --switch-bg: rgb(135, 150, 165);
+        --switch-width: 48px;
+        --switch-height: 20px;
+        --circle-diameter: 32px;
+        --circle-bg: rgb(0, 56, 146);
+        --circle-inset: calc((var(--circle-diameter) - var(--switch-height)) / 2);
+      }
+
+      .ui-switch input {
+        display: none;
+      }
+
+      .slider {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        width: var(--switch-width);
+        height: var(--switch-height);
+        background: var(--switch-bg);
+        border-radius: 999px;
+        position: relative;
+        cursor: pointer;
+      }
+
+      .slider .circle {
+        top: calc(var(--circle-inset) * -1);
+        left: 0;
+        width: var(--circle-diameter);
+        height: var(--circle-diameter);
+        position: absolute;
+        background: var(--circle-bg);
+        border-radius: inherit;
+        background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjAiIHdpZHRoPSIyMCIgdmlld0JveD0iMCAwIDIwIDIwIj4KICAgIDxwYXRoIGZpbGw9IiNmZmYiCiAgICAgICAgZD0iTTkuMzA1IDEuNjY3VjMuNzVoMS4zODlWMS42NjdoLTEuMzl6bS00LjcwNyAxLjk1bC0uOTgyLjk4Mkw1LjA5IDYuMDcybC45ODItLjk4Mi0xLjQ3My0xLjQ3M3ptMTAuODAyIDBMMTMuOTI3IDUuMDlsLjk4Mi45ODIgMS40NzMtMS40NzMtLjk4Mi0uOTgyek0xMCA1LjEzOWE0Ljg3MiA0Ljg3MiAwIDAwLTQuODYyIDQuODZBNC44NzIgNC44NzIgMCAwMDEwIDE0Ljg2MiA0Ljg3MiA0Ljg3MiAwIDAwMTQuODYgMTAgNC44NzIgNC44NzIgMCAwMDEwIDUuMTM5em0wIDEuMzg5QTMuNDYyIDMuNDYyIDAgMDExMy40NzEgMTBhMy40NjIgMy40NjIgMCAwMS0zLjQ3MyAzLjQ3MkEzLjQ2MiAzLjQ2MiAwIDAxNi41MjcgMTAgMy40NjIgMy40NjIgMCAwMTEwIDYuNTI4ek0xLjY2NSA5LjMwNXYxLjM5aDIuMDgzdi0xLjM5SDEuNjY2em0xNC41ODMgMHYxLjM5aDIuMDg0di0xLjM5aC0yLjA4NHpNNS4wOSAxMy45MjhMMy42MTYgMTUuNGwuOTgyLjk4MiAxLjQ3My0xLjQ3My0uOTgyLS45ODJ6bTkuODIgMGwtLjk4Mi45ODIgMS40NzMgMS40NzMuOTgyLS45ODItMS40NzMtMS40NzN6TTkuMzA1IDE2LjI1djIuMDgzaDEuMzg5VjE2LjI1aC0xLjM5eiIgLz4KPC9zdmc+");
+        background-repeat: no-repeat;
+        background-position: center center;
+        -webkit-transition: left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, -webkit-transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+        -o-transition: left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+        transition: left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, -webkit-transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        box-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2), 0px 1px 1px 0px rgba(0,0,0,0.14), 0px 1px 3px 0px rgba(0,0,0,0.12);
+      }
+
+      .slider .circle::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.75);
+        border-radius: inherit;
+        -webkit-transition: all 500ms;
+        -o-transition: all 500ms;
+        transition: all 500ms;
+        opacity: 0;
+      }
+
+      /* actions */
+
+      .ui-switch input:checked+.slider .circle {
+        left: calc(100% - var(--circle-diameter));
+        background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjAiIHdpZHRoPSIyMCIgdmlld0JveD0iMCAwIDIwIDIwIj4KICAgIDxwYXRoIGZpbGw9IiNmZmYiCiAgICAgICAgZD0iTTQuMiAyLjVsLS43IDEuOC0xLjguNyAxLjguNy43IDEuOC42LTEuOEw2LjcgNWwtMS45LS43LS42LTEuOHptMTUgOC4zYTYuNyA2LjcgMCAxMS02LjYtNi42IDUuOCA1LjggMCAwMDYuNiA2LjZ6IiAvPgo8L3N2Zz4=");
+      }
+
+      .ui-switch input:active+.slider .circle::before {
+        -webkit-transition: 0s;
+        -o-transition: 0s;
+        transition: 0s;
+        opacity: 1;
+        width: 0;
+        height: 0;
+      }
+
+      /* SEARCH BAR */
+      .search-box {
+        background: var(--bg-body);
+        border: 1px solid var(--border);
+        padding: 12px 24px;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 320px;
+        margin-bottom: 30px;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.02);
+      }
+
+      .search-box input {
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--text-main);
+        width: 100%;
+        font-weight: 500;
+      }
+
+      .search-box i {
+        color: var(--text-light);
+      }
+
+      /* CARDS & TABLES */
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: var(--bg-card);
+        padding: 24px;
+        border-radius: var(--radius-card);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        box-shadow: var(--shadow-card);
+        border: 1px solid rgba(255, 255, 255, 0.02);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        border-radius: 50%;
+        transform: translate(30%, -30%);
+        pointer-events: none;
+      }
+
+      .icon-box {
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+      }
+
+      .stat-info h4 {
+        color: var(--text-light);
+        font-size: 0.95rem;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+
+      .stat-info h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      .green-bg {
+        background: var(--primary-light);
+        color: var(--primary);
+      }
+      .blue-bg {
+        background: rgba(67, 24, 255, 0.1);
+        color: var(--secondary);
+      }
+      .orange-bg {
+        background: rgba(255, 152, 0, 0.1);
+        color: #ff9800;
+      }
+      .purple-bg {
+        background: rgba(156, 39, 176, 0.1);
+        color: #9c27b0;
+      }
+
+      .chart-card,
+      .table-card {
+        background: var(--bg-card);
+        border-radius: var(--radius-card);
+        padding: 28px;
+        box-shadow: var(--shadow-card);
+        border: 1px solid rgba(255, 255, 255, 0.02);
+        margin-bottom: 30px;
+      }
+
+      .chart-card h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: var(--text-main);
+      }
+
+      .charts-row {
+        display: grid;
+        grid-template-columns: 2fr 1.2fr;
+        gap: 24px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+
+      th {
+        text-align: left;
+        color: var(--text-light);
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      td {
+        padding: 20px 16px;
+        border-bottom: 1px solid var(--border);
+        font-weight: 600;
+        vertical-align: middle;
+        color: var(--text-main);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .food-img {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        object-fit: cover;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* ACTIONS */
+      .action-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 8px;
+        font-size: 1rem;
+        background: var(--bg-body);
+        color: var(--text-light);
+      }
+
+      .btn-delete {
+        background: rgba(255, 77, 77, 0.1);
+        color: var(--danger);
+      }
+
+      .btn-delete:hover {
+        background: var(--danger);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+      }
+
+      /* STATUS BADGE/SELECT */
+      .status-badge {
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        border: none;
+        cursor: pointer;
+        outline: none;
+        appearance: none;
+        -webkit-appearance: none;
+        text-align: center;
+      }
+
+      .status-wrapper {
+        position: relative;
+        display: inline-block;
+      }
+
+      .status-delivered {
+        background: rgba(0, 184, 148, 0.15);
+        color: var(--success);
+      }
+      .status-packed {
+        background: rgba(9, 132, 227, 0.15);
+        color: var(--info);
+      }
+      .status-pending {
+        background: rgba(253, 203, 110, 0.15);
+        color: var(--warning);
+      }
+
+      /* SECTIONS */
+      .section-content {
+        display: none;
+        animation: fadeIn 0.4s ease-out;
+      }
+
+      .section-content.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* FORM */
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .input-group {
+        margin-bottom: 20px;
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: var(--text-light);
+        font-size: 0.95rem;
+      }
+
+      .input-group input,
+      .input-group select {
+        width: 100%;
+        padding: 15px 20px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--bg-body);
+        color: var(--text-main);
+        outline: none;
+        font-size: 1rem;
+        font-weight: 500;
+      }
+
+      .input-group input:focus,
+      .input-group select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.1);
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 16px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        cursor: pointer;
+        margin-top: 20px;
+        box-shadow: 0 10px 20px rgba(0, 184, 148, 0.2);
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 25px rgba(0, 184, 148, 0.3);
+      }
+
+      /* ApexCharts Customization overrides */
+      .apexcharts-tooltip {
+        background: var(--bg-card) !important;
+        border: 1px solid var(--border) !important;
+        box-shadow: var(--shadow-card) !important;
+        color: var(--text-main) !important;
+        border-radius: 12px !important;
+      }
+      .apexcharts-tooltip-title {
+        background: var(--bg-body) !important;
+        border-bottom: 1px solid var(--border) !important;
+        font-family: "Poppins", sans-serif !important;
+        font-weight: 700 !important;
+      }
+      .apexcharts-text tspan {
+        font-family: "Poppins", sans-serif !important;
+      }
+      .apexcharts-radialbar-hollow {
+        background: transparent !important;
+      }
+
+      /* ===== LIVE ORDERS UI ===== */
+      .orders-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .orders-tabs {
+        display: flex;
+        gap: 12px;
+      }
+
+      .order-tab {
+        padding: 10px 24px;
+        border-radius: 30px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-light);
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+      }
+
+      .order-tab:hover {
+        border-color: var(--primary);
+        color: var(--text-main);
+      }
+
+      .order-tab.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        box-shadow: 0 4px 10px rgba(0, 184, 148, 0.3);
+      }
+
+      .orders-search-box {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .orders-search-box .fa-sliders-h {
+        color: var(--text-light);
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+
+      .orders-search-input {
+        background: var(--bg-body);
+        border: 1px solid var(--border);
+        padding: 10px 20px;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 300px;
+      }
+
+      .orders-search-input input {
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--text-main);
+        width: 100%;
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+
+      .orders-search-input i {
+        color: var(--text-light);
+      }
+
+      .orders-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+        gap: 24px;
+      }
+
+      .order-card {
+        background: var(--bg-card);
+        border-radius: var(--radius-card);
+        padding: 24px;
+        box-shadow: var(--shadow-card);
+        border: 1px solid rgba(255, 255, 255, 0.02);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .order-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+      }
+
+      .order-profile {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .order-tag {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: white;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .tag-green {
+        background: #00b894;
+      }
+
+      .tag-dark {
+        background: #0984e3;
+      }
+
+      .tag-teal {
+        background: #00cec9;
+      }
+
+      .order-customer {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .order-customer h4 {
+        font-size: 1.1rem;
+        color: var(--text-main);
+        margin-bottom: 2px;
+      }
+
+      .order-customer p {
+        font-size: 0.8rem;
+        color: var(--text-light);
+        font-weight: 500;
+      }
+
+      .order-status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .status-ready {
+        background: rgba(0, 184, 148, 0.1);
+        color: #00b894;
+      }
+
+      .status-progress {
+        background: rgba(253, 203, 110, 0.1);
+        color: #fdcb6e;
+      }
+
+      .status-completed {
+        background: rgba(9, 132, 227, 0.1);
+        color: #0984e3;
+      }
+
+      .status-text-sub {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-align: right;
+        margin-top: 4px;
+      }
+
+      .text-ready {
+        color: #00b894;
+      }
+
+      .text-progress {
+        color: #fdcb6e;
+      }
+
+      .text-completed {
+        color: #0984e3;
+      }
+
+      .order-datetime {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        color: var(--text-light);
+        margin-bottom: 20px;
+        font-weight: 500;
+      }
+
+      .order-items-container {
+        flex-grow: 1;
+      }
+
+      .order-items-table {
+        width: 100%;
+        margin-bottom: 15px;
+        border-collapse: collapse;
+      }
+
+      .order-items-table th {
+        text-align: left;
+        color: var(--text-light);
+        font-weight: 500;
+        font-size: 0.8rem;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .order-items-table th.right,
+      .order-items-table td.right {
+        text-align: right;
+      }
+
+      .order-items-table td {
+        padding: 10px 0;
+        color: var(--text-main);
+        font-size: 0.9rem;
+        font-weight: 500;
+        border-bottom: none;
+      }
+
+      .item-name-cell {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 180px;
+        display: inline-block;
+        vertical-align: bottom;
+      }
+
+      .order-items-more {
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--text-light);
+        font-weight: 500;
+        margin-top: -5px;
+        margin-bottom: 15px;
+      }
+
+      .order-total-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+        margin-bottom: 24px;
+        margin-top: auto;
+      }
+
+      .order-total-section span {
+        font-weight: 600;
+        color: var(--text-main);
+        font-size: 1rem;
+      }
+
+      .order-total-section h3 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--text-main);
+      }
+
+      .order-card-actions {
+        display: flex;
+        gap: 15px;
+      }
+
+      .btn-card-action {
+        flex: 1;
+        padding: 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s;
+      }
+
+      .btn-update {
+        background: var(--bg-body);
+        color: var(--danger);
+        border: 1px solid transparent;
+      }
+
+      .btn-update:hover {
+        background: rgba(255, 77, 77, 0.1);
+      }
+
+      .btn-delete-card {
+        background: var(--primary);
+        color: #fff;
+        text-align: center;
+        appearance: none;
+        text-align-last: center;
+      }
+
+      .btn-delete-card:hover {
+        filter: brightness(0.95);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 184, 148, 0.3);
+      }
+      /* ===== END LIVE ORDERS UI ===== */
+    </style>
+  </head>
+
+  <body>
+    <nav class="sidebar">
+      <div class="logo">
+        <i class="fas fa-shopping-basket"></i> <span>Delicious Mart</span>
+      </div>
+      <div class="nav-item active" onclick="showTab('dashboard', this)">
+        <i class="fas fa-th-large"></i>
+        <span>Dashboard</span>
+      </div>
+      <div class="nav-item" onclick="showTab('menu', this)">
+        <i class="fas fa-box"></i> <span>Products</span>
+      </div>
+      <div class="nav-item" onclick="showTab('add-food', this)">
+        <i class="fas fa-plus-circle"></i> <span>Add Item</span>
+      </div>
+      <div class="nav-item" onclick="showTab('orders', this)">
+        <i class="fas fa-truck"></i> <span>Live Orders</span>
+      </div>
+      <div class="nav-item" onclick="showTab('users', this)">
+        <i class="fas fa-users"></i> <span>Users</span>
+      </div>
+      <div class="nav-item" onclick="showTab('messages', this)">
+        <i class="fas fa-envelope"></i> <span>Messages</span>
+      </div>
+      <div class="logout" onclick="window.location.href = '../index.html'">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Sign Out</span>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header class="top-header">
+        <h2 id="pageTitle">Overview</h2>
+        <div class="header-actions">
+          <label class="ui-switch">
+            <input type="checkbox" onchange="toggleTheme()">
+            <div class="slider">
+              <div class="circle"></div>
+            </div>
+          </label>
+        </div>
+      </header>
+
+      <div id="dashboard" class="section-content active">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="icon-box green-bg">
+              <i class="fas fa-shopping-cart"></i>
+            </div>
+            <div class="stat-info">
+              <h4>Total Orders</h4>
+              <h3 id="statOrders">0</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="icon-box blue-bg"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+              <h4>Total Users</h4>
+              <h3 id="statUsers">0</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="icon-box orange-bg"><i class="fas fa-wallet"></i></div>
+            <div class="stat-info">
+              <h4>Revenue</h4>
+              <h3 id="statRevenue">₹0</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="icon-box purple-bg">
+              <i class="fas fa-box-open"></i>
+            </div>
+            <div class="stat-info">
+              <h4>Products</h4>
+              <h3 id="statItems">0</h3>
+            </div>
+          </div>
+        </div>
+        <div class="charts-row">
+          <div
+            class="chart-card"
+            style="min-height: 400px; display: flex; flex-direction: column"
+          >
+            <h3>Revenue Trend</h3>
+            <div id="revenueChart" style="flex: 1; width: 100%"></div>
+          </div>
+
+          <div
+            class="chart-card"
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <h3 style="align-self: flex-start">Delivery Success Rate</h3>
+            <div
+              id="gaugeChart"
+              style="
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                margin-top: 20px;
+              "
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="menu" class="section-content">
+        <div class="search-box">
+          <i class="fas fa-search"></i
+          ><input
+            type="text"
+            id="prodSearch"
+            placeholder="Search products..."
+            onkeyup="filterProds()"
+          />
+        </div>
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="menuTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="add-food" class="section-content">
+        <div class="table-card" style="max-width: 700px; margin: 0 auto">
+          <h3 style="margin-bottom: 25px; font-size: 1.5rem">
+            Add New Product
+          </h3>
+          <form id="addFoodForm">
+            <div class="form-grid">
+              <div class="input-group">
+                <label>Item Name</label
+                ><input type="text" id="p_name" placeholder="e.g. Fresh Apples" required />
+              </div>
+              <div class="input-group">
+                <label>Price (₹)</label
+                ><input type="number" id="p_price" placeholder="e.g. 120" required />
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Category</label>
+              <select id="p_category">
+                <option value="Daily Essentials">Daily Essentials</option>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Snacks">Snacks</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Image URL</label><input type="text" id="p_image" placeholder="https://example.com/image.jpg" />
+            </div>
+            <button type="submit" class="btn-submit">Add Product</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="orders" class="section-content">
+        <div class="orders-header">
+          <div class="orders-tabs">
+            <button class="order-tab active" onclick="filterOrderTabs('All', this)">All</button>
+            <button class="order-tab" onclick="filterOrderTabs('On Process', this)">On Process</button>
+            <button class="order-tab" onclick="filterOrderTabs('Completed', this)">Completed</button>
+          </div>
+          <div class="orders-search-box">
+            <i class="fas fa-sliders-h"></i>
+            <div class="orders-search-input">
+              <input type="text" id="orderSearchInput" placeholder="Search a name, order, or etc" onkeyup="searchOrders()">
+              <i class="fas fa-search"></i>
+            </div>
+          </div>
+        </div>
+        <div class="orders-grid" id="orderGrid">
+          <!-- Cards dynamically populated here -->
+        </div>
+      </div>
+
+      <div id="users" class="section-content">
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Joined</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="userTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="messages" class="section-content">
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Message</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="msgTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // ✅ CONNECTS TO DELICIOUS MART (PORT 3001)
+      const API_URL = "http://localhost:3001/api";
+      let revenueChartInstance = null;
+      let gaugeChartInstance = null;
+      let allProducts = [];
+      let allOrders = [];
+      let currentOrderFilter = 'All';
+
+      function toggleTheme() {
+        const body = document.body;
+        body.setAttribute(
+          "data-theme",
+          body.getAttribute("data-theme") === "light" ? "dark" : "light",
+        );
+        if (allProducts.length > 0) {
+          loadData();
+        }
+      }
+      function showTab(tabId, el) {
+        document
+          .querySelectorAll(".section-content")
+          .forEach((s) => s.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((n) => n.classList.remove("active"));
+        document.getElementById(tabId).classList.add("active");
+        el.classList.add("active");
+        document.getElementById("pageTitle").innerText =
+          el.innerText === "Dashboard" ? "Overview" : el.innerText;
+
+        if (tabId === "dashboard") {
+          window.dispatchEvent(new Event("resize"));
+        }
+      }
+
+      async function loadData() {
+        try {
+          // Fetch Data from Mart Server
+          const [prodRes, orderRes, userRes, msgRes] = await Promise.all([
+            fetch(`${API_URL}/products`),
+            fetch(`${API_URL}/admin/orders`),
+            fetch(`${API_URL}/admin/users`),
+            fetch(`${API_URL}/admin/messages`),
+          ]);
+
+          allProducts = await prodRes.json();
+          allOrders = await orderRes.json();
+          const orders = allOrders;
+          const users = await userRes.json();
+          const messages = await msgRes.json();
+
+          renderMenu(allProducts);
+          renderOrders();
+          renderUsers(users);
+          renderMessages(messages);
+
+          document.getElementById("statOrders").innerText = orders.length;
+          document.getElementById("statUsers").innerText = users.length;
+          document.getElementById("statItems").innerText = allProducts.length;
+          const revenue = orders.reduce((sum, o) => sum + (o.total || 0), 0);
+          document.getElementById("statRevenue").innerText = "₹" + revenue;
+
+          renderCharts(orders);
+        } catch (err) {
+          console.error("Server Offline (Port 3001)");
+        }
+      }
+
+      // --- RENDERERS ---
+      function renderMenu(items) {
+        const tbody = document.getElementById("menuTable");
+        tbody.innerHTML = items.length
+          ? items
+              .map(
+                (i) => `
+                <tr>
+                    <td><img src="${i.image}" class="food-img" onerror="this.src='https://via.placeholder.com/50'"></td>
+                    <td>${i.name}</td><td>${i.category}</td><td>₹${i.price}</td>
+                    <td><button class="action-btn btn-delete" onclick="deleteItem('product', '${i._id}')"><i class="fas fa-trash"></i></button></td>
+                </tr>`,
+              )
+              .join("")
+          : "<tr><td colspan='5' style='text-align:center;'>No Products</td></tr>";
+      }
+
+      function filterProds() {
+        const term = document.getElementById("prodSearch").value.toLowerCase();
+        renderMenu(
+          allProducts.filter((i) => i.name.toLowerCase().includes(term)),
+        );
+      }
+
+      function getStatusInfo(status) {
+        if (status === 'Delivered') return { badge: 'status-completed', icon: 'fa-check-square', textClass: 'text-completed', text: 'Order delivered', label: 'Completed' };
+        if (status === 'Packed') return { badge: 'status-progress', icon: 'fa-clock', textClass: 'text-progress', text: 'Packing order', label: 'In Progress' };
+        return { badge: 'status-ready', icon: 'fa-check', textClass: 'text-ready', text: 'Ready to dispatch', label: 'Ready' };
+      }
+
+      function getTagClass(name) {
+        const char = name.charAt(0).toUpperCase();
+        if (['A','B','C','D'].includes(char)) return 'tag-dark';
+        if (['E','F','G','H','I','J'].includes(char)) return 'tag-green';
+        return 'tag-teal';
+      }
+
+      function filterOrderTabs(tab, btnElement) {
+        document.querySelectorAll('.order-tab').forEach(b => b.classList.remove('active'));
+        btnElement.classList.add('active');
+        currentOrderFilter = tab;
+        renderOrders();
+      }
+
+      function searchOrders() {
+        renderOrders();
+      }
+
+      function renderOrders() {
+        const grid = document.getElementById('orderGrid');
+        const term = (document.getElementById('orderSearchInput')?.value || '').toLowerCase();
+
+        let filtered = allOrders.filter(o => {
+          const name = (o.customer?.name || 'Guest').toLowerCase();
+          const idMatch = o._id.toLowerCase().includes(term);
+          return name.includes(term) || idMatch;
+        });
+
+        if (currentOrderFilter === 'On Process') {
+          filtered = filtered.filter(o => o.status === 'Pending' || o.status === 'Packed');
+        } else if (currentOrderFilter === 'Completed') {
+          filtered = filtered.filter(o => o.status === 'Delivered');
+        }
+
+        if (!filtered.length) {
+          grid.innerHTML = "<div style='grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-light); font-size: 1.1rem;'>No orders found</div>";
+          return;
+        }
+
+        grid.innerHTML = filtered.map((o) => {
+          const custName = o.customer?.name || 'Guest';
+          const tag = custName.substring(0, 2).toUpperCase() || 'GU';
+          const tagClass = getTagClass(custName);
+          const statInfo = getStatusInfo(o.status);
+
+          const d = new Date(o.date || Date.now());
+          const dateStr = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+          const timeStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+          let itemsHtml = '';
+          const itemsToDisplay = (o.items && o.items.length > 0) ? o.items : [{ name: 'Custom Order', qty: 1, price: o.total }];
+          const showItems = itemsToDisplay.slice(0, 3);
+
+          showItems.forEach(item => {
+            itemsHtml += `
+              <tr>
+                <td><span class="item-name-cell">${item.name}</span></td>
+                <td class="right">${item.qty || 1}</td>
+                <td class="right">₹${item.price || o.total}</td>
+              </tr>
+            `;
+          });
+
+          const moreCount = itemsToDisplay.length - 3;
+          const moreHtml = moreCount > 0 ? `<div class="order-items-more">+${moreCount} more</div>` : '';
+
+          return `
+          <div class="order-card">
+            <div class="order-card-header">
+              <div class="order-profile">
+                <div class="order-tag ${tagClass}">${tag}</div>
+                <div class="order-customer">
+                  <h4>${custName}</h4>
+                  <p>Order #${o._id.slice(-4)} / Delivery</p>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end;">
+                <div class="order-status-badge ${statInfo.badge}"><i class="fas ${statInfo.icon}"></i> ${statInfo.label}</div>
+                <div class="status-text-sub ${statInfo.textClass}">• ${statInfo.text}</div>
+              </div>
+            </div>
+
+            <div class="order-datetime">
+              <span>${dateStr}</span>
+              <span>${timeStr}</span>
+            </div>
+
+            <div class="order-items-container">
+              <table class="order-items-table">
+                <thead>
+                  <tr>
+                    <th>Items</th>
+                    <th class="right">Qty</th>
+                    <th class="right">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${itemsHtml}
+                </tbody>
+              </table>
+              ${moreHtml}
+            </div>
+
+            <div class="order-total-section">
+              <span>Total</span>
+              <h3>₹${o.total}</h3>
+            </div>
+
+            <div class="order-card-actions">
+              <button class="btn-card-action btn-update" onclick="deleteItem('order', '${o._id}')">Delete</button>
+              <select class="btn-card-action btn-delete-card" onchange="updateStatus('${o._id}', this.value)">
+                <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="Packed" ${o.status === 'Packed' ? 'selected' : ''}>Packed</option>
+                <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+              </select>
+            </div>
+          </div>
+          `;
+        }).join('');
+      }
+
+      function renderUsers(items) {
+        const tbody = document.getElementById("userTable");
+        tbody.innerHTML = items.length
+          ? items
+              .map(
+                (u) => `
+                <tr>
+                    <td>${u.name}</td><td>${u.email}</td><td><span style="background: rgba(163, 174, 208, 0.2); padding: 5px 12px; border-radius: 8px; font-size: 0.85rem;">${u.role}</span></td><td>${new Date(u.joined).toLocaleDateString()}</td>
+                    <td><button class="action-btn btn-delete" onclick="deleteItem('user', '${u._id}')"><i class="fas fa-trash"></i></button></td>
+                </tr>`,
+              )
+              .join("")
+          : "<tr><td colspan='5' style='text-align:center;'>No Users</td></tr>";
+      }
+
+      function renderMessages(items) {
+        const tbody = document.getElementById("msgTable");
+        tbody.innerHTML = items.length
+          ? items
+              .map(
+                (m) => `
+                <tr>
+                    <td>${new Date(m.date).toLocaleDateString()}</td><td>${m.name}</td><td>${m.email}</td><td style="max-width:300px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${m.message}</td>
+                    <td><button class="action-btn btn-delete" onclick="deleteItem('message', '${m._id}')"><i class="fas fa-trash"></i></button></td>
+                </tr>`,
+              )
+              .join("")
+          : "<tr><td colspan='5' style='text-align:center;'>No Messages</td></tr>";
+      }
+
+      // --- ACTIONS ---
+      async function deleteItem(type, id) {
+        if (!confirm("Delete this?")) return;
+        await fetch(`${API_URL}/admin/delete-${type}/${id}`, {
+          method: "DELETE",
+        });
+        loadData();
+      }
+
+      async function updateStatus(id, newStatus) {
+        await fetch(`${API_URL}/admin/order-status/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: newStatus }),
+        });
+        loadData();
+      }
+
+      document
+        .getElementById("addFoodForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const newItem = {
+            name: document.getElementById("p_name").value,
+            price: document.getElementById("p_price").value,
+            category: document.getElementById("p_category").value,
+            image: document.getElementById("p_image").value,
+          };
+          await fetch(`${API_URL}/admin/add-product`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newItem),
+          });
+          alert("Product Added!");
+          loadData();
+          document.getElementById("addFoodForm").reset();
+        });
+
+      // ApexCharts Implementation
+      function renderCharts(orders) {
+        const isLight = document.body.getAttribute("data-theme") === "light";
+        const textColor = isLight ? "#A3AED0" : "#A3AED0";
+        const gridColor = isLight ? "#E0E5F2" : "rgba(255,255,255,0.05)";
+
+        if (revenueChartInstance) revenueChartInstance.destroy();
+        if (gaugeChartInstance) gaugeChartInstance.destroy();
+
+        const sortedOrders = [...orders].reverse();
+        const labels = sortedOrders.map((o) => `#${o._id.slice(-4)}`);
+        const data = sortedOrders.map((o) => o.total);
+
+        // Area Chart Configuration
+        const areaOptions = {
+          series: [
+            {
+              name: "Sales (₹)",
+              data: data.length ? data : [0],
+            },
+          ],
+          chart: {
+            type: "area",
+            height: 350,
+            toolbar: { show: false },
+            fontFamily: "Poppins, sans-serif",
+            background: "transparent",
+          },
+          colors: ["#00b894"],
+          fill: {
+            type: "gradient",
+            gradient: {
+              shadeIntensity: 1,
+              opacityFrom: 0.4,
+              opacityTo: 0.05,
+              stops: [0, 90, 100],
+            },
+          },
+          dataLabels: { enabled: false },
+          stroke: { curve: "smooth", width: 3 },
+          xaxis: {
+            categories: labels.length ? labels : ["No Data"],
+            axisBorder: { show: false },
+            axisTicks: { show: false },
+            labels: { style: { colors: textColor } },
+          },
+          yaxis: {
+            labels: {
+              style: { colors: textColor },
+              formatter: (val) => "₹" + val,
+            },
+          },
+          grid: {
+            borderColor: gridColor,
+            strokeDashArray: 4,
+            yaxis: { lines: { show: true } },
+          },
+          theme: { mode: isLight ? "light" : "dark" },
+        };
+
+        revenueChartInstance = new ApexCharts(
+          document.querySelector("#revenueChart"),
+          areaOptions,
+        );
+        revenueChartInstance.render();
+
+        // RadialBar Configuration
+        const delivered = orders.filter((o) => o.status === "Delivered").length;
+        const percent = orders.length
+          ? Math.round((delivered / orders.length) * 100)
+          : 0;
+
+        const gaugeOptions = {
+          series: [percent],
+          chart: {
+            type: "radialBar",
+            height: 320,
+            fontFamily: "Poppins, sans-serif",
+            background: "transparent",
+          },
+          colors: ["#00b894"],
+          plotOptions: {
+            radialBar: {
+              hollow: {
+                size: "65%",
+                background: "transparent",
+              },
+              track: {
+                background: isLight ? "#E0E5F2" : "rgba(255,255,255,0.05)",
+                strokeWidth: "100%",
+                margin: 0,
+              },
+              dataLabels: {
+                show: true,
+                name: {
+                  offsetY: 20,
+                  show: true,
+                  color: textColor,
+                  fontSize: "14px",
+                  fontWeight: 500,
+                },
+                value: {
+                  offsetY: -10,
+                  color: isLight ? "#2B3674" : "#FFFFFF",
+                  fontSize: "36px",
+                  fontWeight: 800,
+                  show: true,
+                  formatter: function (val) {
+                    return val + "%";
+                  },
+                },
+              },
+            },
+          },
+          stroke: { lineCap: "round" },
+          labels: ["Delivered"],
+        };
+
+        gaugeChartInstance = new ApexCharts(
+          document.querySelector("#gaugeChart"),
+          gaugeOptions,
+        );
+        gaugeChartInstance.render();
+      }
+
+      loadData();
+    </script>
+  </body>
+</html>

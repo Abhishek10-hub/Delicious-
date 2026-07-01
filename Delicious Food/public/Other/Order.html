@@ -1,0 +1,1678 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders | Delicious Food</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- CORE REPLACEMENTS FROM MART STYLES (THEMED FOR FOOD) --- */
+      :root {
+        --primary: #ff5200; /* Food Theme Orange */
+        --primary-hover: #e04800;
+        --dark: #1c1c1c;
+        --gray-text: #666;
+        --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.02);
+        --shadow-md: 0 8px 15px rgba(0, 0, 0, 0.06);
+      }
+
+      /* --- HEADER & NAV RE-INJECTED --- */
+      .header-container {
+        background-color: white;
+        box-shadow: var(--shadow-sm);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 15px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* SEARCH */
+      .search-container {
+        flex: 1;
+        max-width: 500px;
+        margin: 0 auto;
+        background: #f1f2f5;
+        border-radius: 50px;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+      }
+
+      .search-container input {
+        width: 100%;
+        border: none;
+        background: transparent;
+        outline: none;
+        font-size: 1rem;
+      }
+
+      .search-container i {
+        color: #999;
+      }
+
+      /* MOBILE SEARCH */
+      .mobile-search-bar {
+        display: none;
+        width: 100%;
+        background: white;
+        padding: 15px 5%;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        border-top: 1px solid #f0f0f0;
+        animation: slideDown 0.3s ease;
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-10px);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .mobile-search-input-box {
+        background: #f1f2f5;
+        border-radius: 10px;
+        padding: 10px 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .mobile-search-input-box input {
+        border: none;
+        background: transparent;
+        width: 100%;
+        outline: none;
+        font-size: 1rem;
+      }
+
+      /* NAV */
+      .nav-options {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        flex-shrink: 0;
+      }
+
+      .icon-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 0.8rem;
+        color: var(--gray-text);
+        position: relative;
+        cursor: pointer;
+      }
+
+      .icon-link i {
+        font-size: 1.4rem;
+        color: #333;
+        margin-bottom: 2px;
+      }
+
+      .nav-text {
+        font-weight: 600;
+      }
+
+      .icon-link:hover i {
+        color: var(--primary);
+      }
+
+      .search-trigger {
+        display: none;
+        font-size: 1.2rem;
+        color: #333;
+        cursor: pointer;
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: red;
+        color: white;
+        font-size: 0.7rem;
+        padding: 2px 6px;
+        border-radius: 50%;
+        font-weight: bold;
+        min-width: 18px;
+        text-align: center;
+      }
+
+      /* AUTH BUTTONS */
+      .btn-login-main {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .mobile-auth-icon {
+        display: none;
+        font-size: 1.5rem;
+        color: #333;
+      }
+
+      /* ANIMATED LOGOUT */
+      .animated-button {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 24px;
+        border: 2px solid transparent;
+        font-size: 14px;
+        background-color: inherit;
+        border-radius: 100px;
+        font-weight: 600;
+        color: #ff5200;
+        box-shadow: 0 0 0 2px #ff5200;
+        cursor: pointer;
+        overflow: hidden;
+        transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .animated-button svg {
+        position: absolute;
+        width: 20px;
+        fill: #ff5200;
+        z-index: 9;
+        transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .animated-button .arr-1 {
+        right: 16px;
+      }
+
+      .animated-button .arr-2 {
+        left: -25%;
+      }
+
+      .animated-button:hover {
+        box-shadow: 0 0 0 12px transparent;
+        color: #ffffff;
+        border-radius: 12px;
+      }
+
+      .animated-button:hover .arr-1 {
+        right: -25%;
+      }
+
+      .animated-button:hover .arr-2 {
+        left: 16px;
+      }
+
+      .animated-button:hover svg {
+        fill: #ffffff;
+      }
+
+      /* RESPONSIVE */
+      /* Hamburger Menu Button (mobile only) */
+      .hamburger-menu {
+        display: none;
+        font-size: 1.5rem;
+        color: #333;
+        cursor: pointer;
+        padding: 5px;
+        transition: 0.3s;
+      }
+
+      .hamburger-menu:hover {
+        color: var(--primary);
+      }
+
+      /* Mobile Menu Overlay */
+      .mobile-menu-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1999;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+
+      .mobile-menu-overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* Mobile Slide Menu */
+      .mobile-slide-menu {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: -280px;
+        width: 280px;
+        height: 100%;
+        background: white;
+        z-index: 2000;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+        transition: left 0.3s ease;
+        overflow-y: auto;
+      }
+
+      .mobile-slide-menu.active {
+        left: 0;
+      }
+
+      .mobile-menu-header {
+        padding: 20px;
+        background: linear-gradient(135deg, var(--primary), #ff8c00);
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .mobile-menu-header .menu-logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .mobile-menu-close {
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 5px;
+      }
+
+      .mobile-menu-nav {
+        padding: 20px 0;
+      }
+
+      .mobile-menu-nav a {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 25px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: #333;
+        transition: 0.3s;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .mobile-menu-nav a:hover {
+        background: #fff5f0;
+        color: var(--primary);
+      }
+
+      .mobile-menu-nav a i {
+        width: 24px;
+        font-size: 1.2rem;
+        color: var(--primary);
+      }
+
+      .mobile-menu-nav a.active {
+        background: #fff5f0;
+        color: var(--primary);
+        border-left: 4px solid var(--primary);
+      }
+
+      /* User Dropdown */
+      .user-dropdown {
+        position: relative;
+        display: inline-block;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        padding: 8px 16px;
+        border: 1px solid #e0e0e0;
+        border-radius: 50px;
+        background: white;
+        transition: 0.3s;
+      }
+
+      .user-info:hover {
+        background: #f8f9fa;
+        border-color: #d0d0d0;
+      }
+
+      .user-info i {
+        font-size: 1.4rem;
+        color: var(--primary);
+      }
+
+      .user-info span {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--dark);
+      }
+
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 120%;
+        background-color: white;
+        min-width: 200px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-radius: 16px;
+        z-index: 1000;
+        border: 1px solid #f0f0f0;
+        overflow: hidden;
+        animation: slideDown 0.3s ease;
+      }
+
+      .user-dropdown:hover .dropdown-content {
+        display: block;
+      }
+
+      .dropdown-content a {
+        color: var(--dark);
+        padding: 14px 20px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: 0.3s;
+        border-bottom: 1px solid #f5f5f5;
+      }
+
+      .dropdown-content a:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-content a i {
+        color: var(--gray-text);
+        width: 20px;
+        text-align: center;
+        transition: 0.3s;
+      }
+
+      .dropdown-content a:hover {
+        background-color: #fff5f0;
+        color: var(--primary);
+      }
+
+      .dropdown-content a:hover i {
+        color: var(--primary);
+      }
+
+      /* Page Header */
+      .page-header {
+        background: linear-gradient(135deg, var(--primary), #ffa733);
+        padding: 50px 5%;
+        text-align: center;
+        color: white;
+      }
+
+      .page-header h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .page-header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      /* Orders Section */
+      .orders-section {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 30px 5% 80px;
+      }
+
+      /* Filter Buttons */
+      .filter-bar {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding: 10px 0 25px;
+        scrollbar-width: none;
+      }
+
+      .filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-btn {
+        padding: 10px 22px;
+        background: white;
+        border: 2px solid #e0e0e0;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      /* Order Card */
+      .order-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid #f0f0f0;
+        margin-bottom: 20px;
+        transition: 0.3s;
+      }
+
+      .order-card:hover {
+        box-shadow: var(--shadow-md);
+      }
+
+      .order-header {
+        padding: 18px 20px;
+        background: #fafafa;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .order-id-info h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 4px;
+      }
+
+      .order-id-info span {
+        font-size: 0.85rem;
+        color: var(--gray-text);
+      }
+
+      .order-status {
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .status-delivered {
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .status-preparing {
+        background: #fff3cd;
+        color: #856404;
+      }
+
+      .status-pending {
+        background: #fff3cd;
+        color: #856404;
+      }
+
+      .status-onway {
+        background: #cce5ff;
+        color: #004085;
+      }
+
+      .status-cancelled {
+        background: #f8d7da;
+        color: #721c24;
+      }
+
+      /* Order Items */
+      .order-items {
+        padding: 15px 20px;
+      }
+
+      .order-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f5f5f5;
+      }
+
+      .order-item:last-child {
+        border-bottom: none;
+      }
+
+      .order-item img {
+        width: 60px;
+        height: 60px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+
+      .item-details {
+        flex: 1;
+      }
+
+      .item-details h4 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 3px;
+      }
+
+      .item-details span {
+        font-size: 0.8rem;
+        color: var(--gray-text);
+      }
+
+      .item-price {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--primary);
+      }
+
+      /* Order Footer */
+      .order-footer {
+        padding: 15px 20px;
+        background: #fafafa;
+        border-top: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .order-total {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--dark);
+      }
+
+      .order-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn-reorder {
+        padding: 8px 18px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn-reorder:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn-track {
+        padding: 8px 18px;
+        background: #fff0e5;
+        color: var(--primary);
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn-track:hover {
+        background: #ffe3d1;
+      }
+
+      /* Empty Orders */
+      .empty-orders {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 20px;
+      }
+
+      .empty-orders i {
+        font-size: 4rem;
+        color: #ddd;
+        margin-bottom: 20px;
+      }
+
+      .empty-orders h3 {
+        font-size: 1.4rem;
+        color: var(--dark);
+        margin-bottom: 10px;
+      }
+
+      .empty-orders p {
+        color: var(--gray-text);
+        margin-bottom: 25px;
+      }
+
+      .btn-explore {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 28px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .btn-explore:hover {
+        background: var(--primary-hover);
+        transform: translateY(-2px);
+      }
+
+      /* Address Display */
+      .order-address {
+        padding: 0 20px 15px;
+        font-size: 0.85rem;
+        color: var(--gray-text);
+      }
+
+      .order-address i {
+        color: var(--primary);
+        margin-right: 6px;
+      }
+
+      /* ===========================
+           TRACKING MODAL
+        =========================== */
+      .tracker-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        z-index: 5000;
+        justify-content: center;
+        align-items: center;
+      }
+      .tracker-overlay.active {
+        display: flex;
+      }
+
+      .tracker-modal {
+        background: white;
+        border-radius: 24px;
+        width: 90%;
+        max-width: 480px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+        animation: tracker-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+
+      @keyframes tracker-pop {
+        from {
+          opacity: 0;
+          transform: scale(0.85) translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .tracker-header {
+        padding: 24px 28px 18px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .tracker-header h2 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--dark);
+      }
+
+      .tracker-header .tracker-close {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: none;
+        background: #f5f5f5;
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+      }
+
+      .tracker-header .tracker-close:hover {
+        background: #e0e0e0;
+      }
+
+      .tracker-body {
+        padding: 28px;
+      }
+
+      .tracker-order-id {
+        font-size: 0.85rem;
+        color: var(--gray-text);
+        margin-bottom: 28px;
+      }
+
+      /* Timeline */
+      .tracker-timeline {
+        position: relative;
+        padding-left: 40px;
+      }
+
+      .tracker-step {
+        position: relative;
+        padding-bottom: 36px;
+      }
+
+      .tracker-step:last-child {
+        padding-bottom: 0;
+      }
+
+      /* Connector line */
+      .tracker-step:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        left: -27px;
+        top: 32px;
+        width: 3px;
+        height: calc(100% - 20px);
+        background: #e8e8e8;
+        border-radius: 3px;
+        transition: background 0.6s ease;
+      }
+
+      .tracker-step.completed:not(:last-child)::before {
+        background: linear-gradient(180deg, var(--primary), #ffa733);
+      }
+
+      /* Step dot */
+      .tracker-dot {
+        position: absolute;
+        left: -34px;
+        top: 2px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #e0e0e0;
+        border: 3px solid white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        z-index: 1;
+      }
+
+      .tracker-step.completed .tracker-dot {
+        background: var(--primary);
+        box-shadow: 0 2px 12px rgba(255, 82, 0, 0.4);
+      }
+
+      .tracker-step.current .tracker-dot {
+        background: var(--primary);
+        box-shadow: 0 0 0 6px rgba(255, 82, 0, 0.2);
+        animation: tracker-pulse 2s infinite;
+      }
+
+      @keyframes tracker-pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 6px rgba(255, 82, 0, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 0 12px rgba(255, 82, 0, 0.05);
+        }
+      }
+
+      .tracker-step-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+        background: #f5f5f5;
+        color: #bbb;
+        transition: all 0.4s ease;
+      }
+
+      .tracker-step.completed .tracker-step-icon {
+        background: #fff0e5;
+        color: var(--primary);
+      }
+
+      .tracker-step.current .tracker-step-icon {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 82, 0, 0.1),
+          rgba(255, 82, 0, 0.2)
+        );
+        color: var(--primary);
+      }
+
+      .tracker-step h4 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #ccc;
+        margin-bottom: 2px;
+        transition: color 0.4s;
+      }
+
+      .tracker-step.completed h4,
+      .tracker-step.current h4 {
+        color: var(--dark);
+      }
+
+      .tracker-step p {
+        font-size: 0.8rem;
+        color: #bbb;
+        transition: color 0.4s;
+      }
+
+      .tracker-step.completed p,
+      .tracker-step.current p {
+        color: var(--gray-text);
+      }
+
+      .tracker-eta {
+        margin-top: 24px;
+        padding: 16px 20px;
+        background: linear-gradient(135deg, #fff5f0, #ffeee6);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #e04400;
+      }
+
+      .tracker-eta.delivered-eta {
+        background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+        color: #059669;
+      }
+
+      .tracker-eta i {
+        font-size: 1.3rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .navbar {
+          padding: 12px 15px;
+          gap: 0;
+          justify-content: space-between;
+        }
+
+        /* Hamburger on left */
+        .hamburger-menu {
+          display: block;
+          order: 1;
+        }
+
+        /* Logo centered */
+        .logo {
+          order: 2;
+          flex: 0;
+          font-size: 1.4rem;
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+
+        .search-container {
+          display: none;
+        }
+
+        /* Search on right */
+        .nav-options {
+          order: 3;
+          display: flex;
+          gap: 0;
+          align-items: center;
+        }
+
+        /* Hide other nav items on mobile, only show search */
+        .nav-options .icon-link,
+        .nav-options .nav-text,
+        .desktop-auth,
+        #authSection {
+          display: none !important;
+        }
+
+        .mobile-auth-icon {
+          display: none;
+        }
+
+        .search-trigger {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 40px;
+          height: 40px;
+          background: #f1f2f5;
+          border-radius: 50px;
+          font-size: 1.1rem;
+          color: #333;
+          transition: 0.3s;
+        }
+
+        .search-trigger:hover {
+          background: var(--primary);
+          color: white;
+        }
+
+        /* Mobile slide menu visible */
+        .mobile-slide-menu,
+        .mobile-menu-overlay {
+          display: block;
+        }
+
+        .page-header {
+          padding: 35px 5%;
+        }
+
+        .page-header h1 {
+          font-size: 1.8rem;
+        }
+
+        .order-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .order-footer {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .order-actions {
+          width: 100%;
+        }
+
+        .btn-reorder,
+        .btn-track {
+          flex: 1;
+          text-align: center;
+        }
+
+        .tracker-modal {
+          width: 95%;
+          border-radius: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Mobile Menu Overlay -->
+    <div
+      class="mobile-menu-overlay"
+      id="mobileMenuOverlay"
+      onclick="toggleMobileMenu()"
+    ></div>
+
+    <!-- Mobile Slide Menu -->
+    <div class="mobile-slide-menu" id="mobileSlideMenu">
+      <div class="mobile-menu-header">
+        <div class="menu-logo">
+          <i class="fas fa-utensils"></i> Delicious Food
+        </div>
+        <div class="mobile-menu-close" onclick="toggleMobileMenu()">
+          <i class="fas fa-times"></i>
+        </div>
+      </div>
+      <nav class="mobile-menu-nav">
+        <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="../menu.html"><i class="fas fa-utensils"></i> Menu</a>
+        <a href="Wishlist.html"><i class="far fa-heart"></i> Wishlist</a>
+        <a href="Cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+        <a href="Order.html" class="active"
+          ><i class="fas fa-receipt"></i> My Orders</a
+        >
+        <a href="Profile.html"><i class="fas fa-user"></i> Profile</a>
+        <a href="Contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+        <a href="../auth/login.html" id="mobileAuthLink"
+          ><i class="fas fa-sign-in-alt"></i> Login</a
+        >
+      </nav>
+    </div>
+
+    <header class="header-container">
+      <nav class="navbar">
+        <div class="hamburger-menu" onclick="toggleMobileMenu()">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <a href="../index.html" class="logo">
+          <i class="fas fa-utensils"></i> Delicious Food
+        </a>
+
+        <div class="search-container">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search orders..." />
+        </div>
+
+        <div class="nav-options">
+          <div class="search-trigger" onclick="toggleMobileSearch()">
+            <i class="fas fa-search"></i>
+          </div>
+
+          <a href="Wishlist.html" class="icon-link">
+            <i class="far fa-heart"></i>
+            <span class="nav-text">Wishlist</span>
+          </a>
+
+          <a href="Cart.html" class="icon-link">
+            <div style="position: relative">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="cartCount" class="cart-badge">0</span>
+            </div>
+            <span class="nav-text">Cart</span>
+          </a>
+
+          <div id="authSection">
+            <a href="../auth/login.html" class="icon-link">
+              <div class="desktop-auth">
+                <button class="animated-button">
+                  <span class="text">Login</span>
+                  <span class="circle"></span>
+                  <svg viewBox="0 0 24 24" class="arr-1" fill="currentColor">
+                    <path
+                      d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"
+                    ></path>
+                  </svg>
+                </button>
+              </div>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="mobile-search-bar" id="mobileSearchBar">
+        <div class="mobile-search-input-box">
+          <i class="fas fa-search" style="color: #999"></i>
+          <input type="text" id="mobileSearch" placeholder="Search orders..." />
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <h1><i class="fas fa-receipt"></i> My Orders</h1>
+      <p>Track and manage your delicious meals</p>
+    </section>
+
+    <!-- Orders Section -->
+    <section class="orders-section">
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterOrders('all')">
+          All Orders
+        </button>
+        <button class="filter-btn" onclick="filterOrders('delivered')">
+          Delivered
+        </button>
+        <button class="filter-btn" onclick="filterOrders('active')">
+          Active
+        </button>
+        <button class="filter-btn" onclick="filterOrders('cancelled')">
+          Cancelled
+        </button>
+      </div>
+
+      <div id="ordersContainer">
+        <!-- Orders will be loaded here -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Delicious Food</h3>
+          <p>
+            Your favorite food, delivered fast and fresh. Experience the joy of
+            delicious meals at your doorstep.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../menu.html">Menu</a></li>
+            <li><a href="Cart.html">My Cart</a></li>
+            <li><a href="Wishlist.html">Wishlist</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="T&C.html">Terms & Conditions</a></li>
+            <li><a href="Privacy.html">Privacy Policy</a></li>
+            <li><a href="Contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p><i class="fas fa-map-marker-alt"></i> Ahmedabad, Gujarat, India</p>
+          <p><i class="fas fa-envelope"></i> support@deliciousfood.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Delicious Food. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Tracking Modal -->
+    <div
+      class="tracker-overlay"
+      id="trackerOverlay"
+      onclick="if (event.target === this) closeTracker();"
+    >
+      <div class="tracker-modal">
+        <div class="tracker-header">
+          <h2>
+            <i
+              class="fas fa-route"
+              style="margin-right: 8px; color: var(--primary)"
+            ></i>
+            Track Order
+          </h2>
+          <button class="tracker-close" onclick="closeTracker()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="tracker-body" id="trackerBody"></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container"></div>
+
+    <script>
+      const API_URL = "http://localhost:3000/api";
+      let allOrders = [];
+
+      // Toggle Mobile Menu
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileSlideMenu");
+        const overlay = document.getElementById("mobileMenuOverlay");
+        menu.classList.toggle("active");
+        overlay.classList.toggle("active");
+        document.body.style.overflow = menu.classList.contains("active")
+          ? "hidden"
+          : "";
+      }
+
+      // Toggle Mobile Search
+      function toggleMobileSearch() {
+        const searchBar = document.getElementById("mobileSearchBar");
+        if (searchBar.style.display === "block") {
+          searchBar.style.display = "none";
+        } else {
+          searchBar.style.display = "block";
+        }
+      }
+
+      // Update Cart Count
+      function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem("myCart")) || [];
+        document.getElementById("cartCount").innerText = cart.length;
+      }
+      updateCartCount();
+
+      // Fetch orders from server
+      async function loadOrders() {
+        const user = JSON.parse(localStorage.getItem("foodUser"));
+        const container = document.getElementById("ordersContainer");
+
+        if (!user) {
+          container.innerHTML = `
+                    <div class="empty-orders">
+                        <i class="fas fa-utensils"></i>
+                        <h3>No Orders Yet</h3>
+                        <p>Looks like you haven't placed any orders yet.</p>
+                        <a href="../index.html" class="btn-explore"><i class="fas fa-shopping-basket"></i> Explore Menu</a>
+                    </div>
+                `;
+          return;
+        }
+
+        container.innerHTML = `<div style="text-align:center; padding:40px;"><i class="fas fa-spinner fa-spin" style="font-size:2rem; color:var(--primary);"></i><p style="margin-top:10px;">Loading your orders...</p></div>`;
+
+        try {
+          const response = await fetch(
+            `${API_URL}/user/orders/${encodeURIComponent(user.email)}`,
+          );
+          if (response.ok) {
+            allOrders = await response.json();
+            allOrders = allOrders.map((order) => ({
+              id: order._id,
+              date: order.date,
+              status: order.status.toLowerCase(),
+              items: order.items || [],
+              total: order.total,
+              customer: order.customer,
+            }));
+            renderOrders(allOrders);
+          } else {
+            container.innerHTML = `<div class="empty-orders"><i class="fas fa-exclamation-circle"></i><h3>Error</h3><p>Could not load orders.</p></div>`;
+          }
+        } catch (error) {
+          container.innerHTML = `<div class="empty-orders"><i class="fas fa-wifi"></i><h3>Connection Error</h3><p>Server is offline.</p></div>`;
+        }
+      }
+
+      // Render Orders
+      function renderOrders(ordersToRender) {
+        const container = document.getElementById("ordersContainer");
+
+        if (ordersToRender.length === 0) {
+          container.innerHTML = `
+                    <div class="empty-orders">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h3>No Orders Found</h3>
+                        <p>You have no orders in this category.</p>
+                    </div>`;
+          return;
+        }
+
+        let html = "";
+        ordersToRender.forEach((order) => {
+          const dateStr = new Date(order.date).toLocaleDateString("en-US", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          });
+
+          // Status Badge
+          let statusClass = "status-preparing";
+          let statusIcon = "fa-clock";
+          let statusText = "Preparing";
+
+          if (order.status === "delivered") {
+            statusClass = "status-delivered";
+            statusIcon = "fa-check-circle";
+            statusText = "Delivered";
+          } else if (order.status === "onway") {
+            statusClass = "status-onway";
+            statusIcon = "fa-motorcycle";
+            statusText = "On the Way";
+          } else if (order.status === "cancelled") {
+            statusClass = "status-cancelled";
+            statusIcon = "fa-times-circle";
+            statusText = "Cancelled";
+          } else if (order.status === "pending") {
+            statusClass = "status-pending";
+            statusIcon = "fa-spinner";
+            statusText = "Pending";
+          }
+
+          let itemsHtml = "";
+          if (order.items && order.items.length > 0) {
+            order.items.forEach((item) => {
+              itemsHtml += `
+                            <div class="order-item">
+                                <img src="${item.image || "https://via.placeholder.com/60?text=Food"}" alt="${item.name}">
+                                <div class="item-details">
+                                    <h4>${item.name}</h4>
+                                    <span>Qty: ${item.qty || 1}</span>
+                                </div>
+                                <div class="item-price">₹${(item.price || 0) * (item.qty || 1)}</div>
+                            </div>`;
+            });
+          }
+
+          html += `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-id-info">
+                                <h3>Order #${order.id.slice(-6).toUpperCase()}</h3>
+                                <span>Placed on ${dateStr}</span>
+                            </div>
+                            <div class="order-status ${statusClass}">
+                                <i class="fas ${statusIcon}"></i> ${statusText}
+                            </div>
+                        </div>
+                        
+                        <div class="order-items">
+                            ${itemsHtml}
+                        </div>
+
+                        <div class="order-footer">
+                            <div class="order-total">Total: ₹${order.total || 0}</div>
+                            <div class="order-actions">
+                                ${
+                                  order.status !== "cancelled"
+                                    ? `<button class="btn-track" onclick="openTracker('${order.id}')"><i class="fas fa-route"></i> Track Order</button>`
+                                    : ""
+                                }
+                                <button class="btn-reorder" onclick="reorder('${order.id}')"><i class="fas fa-redo"></i> Reorder</button>
+                            </div>
+                        </div>
+                    </div>`;
+        });
+
+        container.innerHTML = html;
+      }
+
+      // Filter Toggle
+      function filterOrders(type) {
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+        event.target.classList.add("active");
+
+        if (type === "all") {
+          renderOrders(allOrders);
+        } else if (type === "active") {
+          const active = allOrders.filter(
+            (o) =>
+              o.status === "pending" ||
+              o.status === "preparing" ||
+              o.status === "onway",
+          );
+          renderOrders(active);
+        } else {
+          const filtered = allOrders.filter((o) => o.status === type);
+          renderOrders(filtered);
+        }
+      }
+
+      // Reorder Function
+      function reorder(orderId) {
+        const order = allOrders.find((o) => o.id === orderId);
+        if (order && order.items) {
+          let cart = JSON.parse(localStorage.getItem("myCart")) || [];
+
+          order.items.forEach((item) => {
+            const existing = cart.find((c) => c.name === item.name);
+            if (existing) {
+              existing.qty += item.qty || 1;
+            } else {
+              cart.push({
+                name: item.name,
+                price: item.price,
+                image: item.image,
+                qty: item.qty || 1,
+              });
+            }
+          });
+
+          localStorage.setItem("myCart", JSON.stringify(cart));
+          updateCartCount();
+          showToast("Items added to cart", "success");
+        }
+      }
+
+      // UI Auth Update
+      function checkAuth() {
+        const user = JSON.parse(localStorage.getItem("foodUser"));
+        const authSection = document.getElementById("authSection");
+        const mobileAuthLink = document.getElementById("mobileAuthLink");
+
+        if (user) {
+          if (authSection) {
+            authSection.innerHTML = `
+                        <div class="user-dropdown">
+                            <div class="user-info">
+                                <i class="fas fa-user-circle"></i>
+                                <span>${user.name || "User"}</span>
+                            </div>
+                            <div class="dropdown-content">
+                                <a href="Profile.html"><i class="fas fa-user"></i> My Profile</a>
+                                <a href="Order.html"><i class="fas fa-box"></i> Orders</a>
+                                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </div>
+                        </div>
+                    `;
+          }
+          if (mobileAuthLink) {
+            mobileAuthLink.innerHTML = `<i class="fas fa-sign-out-alt"></i> Logout`;
+            mobileAuthLink.href = "#";
+            mobileAuthLink.onclick = logout;
+          }
+        }
+      }
+
+      function logout() {
+        localStorage.removeItem("foodUser");
+        window.location.reload();
+      }
+
+      window.onload = () => {
+        checkAuth();
+        loadOrders();
+        
+        // --- POLLING LOGIC ---
+        // Refresh orders every 10 seconds silently if user is on this page
+        setInterval(() => {
+            const user = JSON.parse(localStorage.getItem("foodUser"));
+            if(user) {
+                // Fetch silently without showing loading spinner
+                fetch(`${API_URL}/user/orders/${encodeURIComponent(user.email)}`)
+                    .then(res => res.ok ? res.json() : null)
+                    .then(data => {
+                        if(data) {
+                            const newOrders = data.map((order) => ({
+                              id: order._id,
+                              date: order.date,
+                              status: order.status.toLowerCase(),
+                              items: order.items || [],
+                              total: order.total,
+                              customer: order.customer,
+                            }));
+                            
+                            // Only re-render if something changed to prevent UI flicker
+                            if(JSON.stringify(newOrders) !== JSON.stringify(allOrders)) {
+                                allOrders = newOrders;
+                                // Re-apply current filter
+                                const activeFilterBtn = document.querySelector('.filter-btn.active');
+                                if(activeFilterBtn) {
+                                  const text = activeFilterBtn.textContent.trim().toLowerCase();
+                                  if (text.includes('all')) filterOrders('all');
+                                  else if (text.includes('active')) filterOrders('active');
+                                  else if (text.includes('delivered')) filterOrders('delivered');
+                                  else if (text.includes('cancelled')) filterOrders('cancelled');
+                                  else renderOrders(allOrders);
+                                } else {
+                                  renderOrders(allOrders);
+                                }
+                            }
+                        }
+                    })
+                    .catch(err => console.log("Polling error:", err));
+            }
+        }, 10000);
+      };
+
+      // --- TRACKING MODAL LOGIC ---
+      const trackerStages = [
+        {
+          key: "confirmed",
+          icon: "fa-clipboard-check",
+          title: "Order Confirmed",
+          desc: "Your order has been received",
+        },
+        {
+          key: "preparing",
+          icon: "fa-fire",
+          title: "Preparing Food",
+          desc: "Kitchen is preparing your meal",
+        },
+        {
+          key: "onway",
+          icon: "fa-motorcycle",
+          title: "Out for Delivery",
+          desc: "Rider is on the way to your location",
+        },
+        {
+          key: "delivered",
+          icon: "fa-check-double",
+          title: "Delivered",
+          desc: "Enjoy your delicious food!",
+        },
+      ];
+
+      function getStageIndex(status) {
+        if (status === "pending" || status === "confirmed") return 0;
+        if (status === "preparing") return 1;
+        if (status === "onway") return 2;
+        if (status === "delivered") return 3;
+        return 0;
+      }
+
+      function openTracker(orderId) {
+        const order = allOrders.find((o) => o.id === orderId);
+        if (!order) return;
+
+        const activeIdx = getStageIndex(order.status);
+        const body = document.getElementById("trackerBody");
+
+        let html = `
+                <div class="tracker-order-id">Order #${order.id.slice(-6).toUpperCase()} · ${new Date(order.date).toLocaleDateString()}</div>
+                <div class="tracker-timeline">
+            `;
+
+        trackerStages.forEach((stage, i) => {
+          let classNames = "tracker-step";
+          if (i < activeIdx) {
+            classNames += " completed";
+          } else if (i === activeIdx) {
+            if (order.status === "delivered") {
+              classNames += " completed"; // the last stage
+            } else {
+              classNames += " current";
+            }
+          }
+
+          html += `
+                    <div class="${classNames}">
+                        <div class="tracker-dot"></div>
+                        <div class="tracker-step-icon"><i class="fas ${stage.icon}"></i></div>
+                        <h4>${stage.title}</h4>
+                        <p>${stage.desc}</p>
+                    </div>
+                `;
+        });
+
+        html += `</div>`; // close timeline
+
+        if (order.status !== "delivered") {
+          const eta =
+            order.status === "onway"
+              ? "10-15 min"
+              : order.status === "preparing"
+                ? "20-30 min"
+                : "30-45 min";
+          html += `
+                    <div class="tracker-eta">
+                        <i class="fas fa-clock"></i>
+                        Estimated delivery: ${eta}
+                    </div>
+                `;
+        } else {
+          html += `
+                    <div class="tracker-eta delivered-eta">
+                        <i class="fas fa-check-circle"></i>
+                        Delivered successfully! Enjoy your meal!
+                    </div>
+                `;
+        }
+
+        body.innerHTML = html;
+        document.getElementById("trackerOverlay").classList.add("active");
+        document.body.style.overflow = "hidden"; // Prevent background scrolling
+      }
+
+      function closeTracker() {
+        document.getElementById("trackerOverlay").classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      // Toast Notification
+      function showToast(msg, type = "info") {
+        let container = document.querySelector(".toast-container");
+        if (!container) {
+          container = document.createElement("div");
+          container.className = "toast-container";
+          document.body.appendChild(container);
+        }
+        const icons = {
+          success: "fa-check-circle",
+          info: "fa-info-circle",
+          error: "fa-exclamation-circle",
+        };
+        const toast = document.createElement("div");
+        toast.className = `toast-box ${type}`;
+        toast.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i><span>${msg}</span><div class="toast-progress"></div>`;
+        container.appendChild(toast);
+        setTimeout(() => toast.classList.add("show"), 10);
+        setTimeout(() => {
+          toast.classList.remove("show");
+          setTimeout(() => toast.remove(), 400);
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

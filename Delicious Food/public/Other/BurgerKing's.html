@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger King | Delicious</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- 1. GLOBAL VARIABLES & RESET --- */
+        :root {
+            --primary: #fc8019;
+            --dark: #2d3436;
+            --gray: #f4f7f6;
+            --text-gray: #777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+        }
+
+        /* --- 2. HEADER --- */
+        .header-container {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-options {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .icon-link {
+            text-decoration: none;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .icon-link:hover {
+            color: var(--primary);
+        }
+
+        /* --- 3. BANNER --- */
+        .rest-banner {
+            background-color: #111;
+            color: white;
+            padding: 50px 10%;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .rest-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .rest-info h1 {
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .rest-info p {
+            color: #bbb;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .rating-box {
+            background-color: #24963f;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- 4. GRID SYSTEM --- */
+        .menu-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .section-heading {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .mind-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- 5. CARDS --- */
+        .mind-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .mind-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .mind-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .mind-card h3 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .item-price-tag {
+            font-size: 1rem;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Buttons */
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.3s;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wishlist-btn:hover {
+            transform: scale(1.1);
+            color: #ff3e6c;
+        }
+
+        .add-to-cart-btn {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: auto;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* --- 6. COMING SOON MESSAGE (NEW) --- */
+        .coming-soon-box {
+            grid-column: 1 / -1;
+            /* Make it span full width */
+            text-align: center;
+            background-color: white;
+            padding: 40px;
+            margin-top: 30px;
+            border-radius: 15px;
+            border: 2px dashed #ddd;
+            /* Dashed border looks stylish */
+            color: #888;
+        }
+
+        .coming-soon-box i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .coming-soon-box h3 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        @media(max-width: 768px) {
+            .rest-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+
+            .rest-img {
+                width: 140px;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-container">
+        <nav class="navbar">
+            <a href="/Delicious Food/public/index.html" class="logo"> <i class="fas fa-utensils"></i> Delicious </a>
+            <div class="nav-options">
+                <a href="/Delicious Food/public/index.html" class="icon-link"><i class="fas fa-arrow-left"></i> Back</a>
+                <a href="/Delicious Food/public/Other/Cart.html" class="icon-link"><i class="fas fa-shopping-cart"></i>
+                    Cart</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="rest-banner">
+        <img src="/Delicious Food/public/assets/img/BurgerKing.jpg" alt="McDonald's" class="rest-img">
+        <div class="rest-info">
+            <h1>Burger King</h1>
+            <p>Burgers, Beverages, Fast Food</p>
+            <div style="display:flex; gap:15px; align-items:center; justify-content: center;">
+                <div class="rating-box"><i class="fas fa-star"></i> 4.2</div>
+                <span style="color: #aaa; font-size: 0.9rem;">500+ Ratings</span>
+                <span style="color: #aaa; font-size: 0.9rem;">• 25-30 mins</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <h2 class="section-heading">Recommended Items</h2>
+
+        <div class="mind-grid">
+
+            <div class="mind-card">
+                <button class="wishlist-btn"
+                    onclick="toggleWishlist('Classic Chicken Meal',  645, '/Delicious Food/public/assets/Others/Classic Chicken Meal.jpg')">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <img src="/Delicious Food/public/assets/Others/Classic Chicken Meal.jpg" alt="Classic Chicken Meal">
+
+                <div class="card-content">
+                    <h3>Classic Chicken Meal</h3>
+                    <p class="item-price-tag">₹ 645</p>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('Classic Chicken Meal',  645, '/Delcious Food/public/assets/Others/Classic Chicken Meal.jpg')">ADD
+                        +</button>
+                </div>
+            </div>
+
+            <div class="mind-card">
+                <button class="wishlist-btn"
+                    onclick="toggleWishlist('Korean Spicy Chicken Piece', 189, '/Delicious Food/public/assets/Others/Korean Spicy Chicken Piece.jpg')">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <img src="/Delicious Food/public/assets/Others/Korean Spicy Chicken Piece.jpg"
+                    alt="Korean Spicy Chicken Piece">
+
+                <div class="card-content">
+                    <h3>Korean Spicy Chicken Piece</h3>
+                    <p class="item-price-tag">₹ 189</p>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('Korean Spicy Chicken Piece', 189, '/Delicious Food/public/assets/Others/Korean Spicy Chicken Piece.jpg')">ADD
+                        +</button>
+                </div>
+            </div>
+
+            <div class="mind-card">
+                <button class="wishlist-btn"
+                    onclick="toggleWishlist('Korean Spicy Fries', 149, '/Delicious Food/public/assets/Others/Korean Spicy Fries.jpg')">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <img src="/Delicious Food/public/assets/Others/Korean Spicy Fries.jpg" alt="Korean Spicy Fries">
+                <div class="card-content">
+                    <h3>Korean Spicy Fries</h3>
+                    <p class="item-price-tag">₹ 149</p>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('Korean Spicy Fries', 149, '/Delicious Food/public/assets/Others/Korean Spicy Fries.jpg')">ADD
+                        +</button>
+                </div>
+            </div>
+
+            <div class="mind-card">
+                <button class="wishlist-btn"
+                    onclick="toggleWishlist('Grill Chicken Whopper', 169, '/Delicious Food/public/assets/Others/Grill Chicken Whopper.jpg')">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <img src="/Delicious Food/public/assets/Others/Grill Chicken Whopper.jpg" alt="Grill Chicken Whopper">
+
+                <div class="card-content">
+                    <h3>Grill Chicken Whopper</h3>
+                    <p class="item-price-tag">₹ 169</p>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('Grill Chicken Whopper', 169, '/Delicious Food/public/assets/Others/Grill Chicken Whopper.jpg')">ADD
+                        +</button>
+                </div>
+            </div>
+
+            <div class="mind-card">
+                <button class="wishlist-btn" onclick="toggleWishlist('', 139, '/Delicious Food/public/assets/Others/')">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <img src="/Delicious Food/public/assets/Others/" alt="">
+
+                <div class="card-content">
+                    <h3></h3>
+                    <p class="item-price-tag">₹</p>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('', 139, '/Delicious Food/public/assets/Others/')">ADD
+                        +</button>
+                </div>
+            </div>
+
+            <div class="mind-card">
+                <button class="wishlist-btn" onclick="toggleWishlist('', 139, '/Delicious Food/public/assets/Others/')">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <img src="/Delicious Food/public/assets/Others/" alt="">
+
+                <div class="card-content">
+                    <h3></h3>
+                    <p class="item-price-tag">₹</p>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('', 139, '/Delicious Food/public/assets/Others/')">ADD
+                        +</button>
+                </div>
+            </div>
+
+            <div class="mind-card">
+                <button class="wishlist-btn" onclick="toggleWishlist('', 139, '/Delicious Food/public/assets/Others/')">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <img src="/Delicious Food/public/assets/Others/" alt="">
+
+                <div class="card-content">
+                    <h3></h3>
+                    <p class="item-price-tag">₹</p>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('', 139, '/Delicious Food/public/assets/Others/')">ADD
+                        +</button>
+                </div>
+            </div>
+
+            <div class="mind-card">
+                <button class="wishlist-btn" onclick="toggleWishlist('', 139, '/Delicious Food/public/assets/Others/')">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <img src="/Delicious Food/public/assets/Others/" alt="">
+
+                <div class="card-content">
+                    <h3></h3>
+                    <p class="item-price-tag">₹</p>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('', 139, '/Delicious Food/public/assets/Others/')">ADD
+                        +</button>
+                </div>
+            </div>
+
+            <div class="mind-card">
+                <button class="wishlist-btn" onclick="toggleWishlist('', 139, '/public/assets/Others/')">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <img src="/public/assets/Others/" alt="">
+
+                <div class="card-content">
+                    <h3></h3>
+                    <p class="item-price-tag">₹</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('', 139, '/public/assets/Others/')">ADD
+                        +</button>
+                </div>
+            </div>
+
+            <div class="mind-card">
+                <button class="wishlist-btn" onclick="toggleWishlist('', 139, '/Delicious Food/public/assets/Others/')">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <img src="/Delicious Food/public/assets/Others/" alt="">
+
+                <div class="card-content">
+                    <h3></h3>
+                    <p class="item-price-tag">₹</p>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('', 139, '/Delicious Food/public/assets/Others/')">ADD
+                        +</button>
+                </div>
+            </div>
+
+            <div class="mind-card">
+                <button class="wishlist-btn" onclick="toggleWishlist('', 139, '/Delicious Food/public/assets/Others/')">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <img src="/Delicious Food/public/assets/Others/" alt="">
+
+                <div class="card-content">
+                    <h3></h3>
+                    <p class="item-price-tag">₹</p>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('', 139, '/Delicious Food/public/assets/Others/')">ADD
+                        +</button>
+                </div>
+            </div>
+
+            <div class="mind-card">
+                <button class="wishlist-btn" onclick="toggleWishlist('', 139, '/Delicious Food/public/assets/Others/')">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <img src="/Delicious Food/public/assets/Others/" alt="">
+
+                <div class="card-content">
+                    <h3></h3>
+                    <p class="item-price-tag">₹</p>
+                    <button class="add-to-cart-btn"
+                        onclick="addToCart('', 139, '/Delicious Food/public/assets/Others/')">ADD
+                        +</button>
+                </div>
+            </div>
+
+            <div class="coming-soon-box">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Stay Tuned!</h3>
+                <p>More Domino's Food items will be adding soon...</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function addToCart(name, price, image) {
+            let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+            let existing = cart.find(item => item.name === name);
+            if (existing) { existing.qty++; }
+            else { cart.push({ name: name, price: price, image: image, qty: 1 }); }
+            localStorage.setItem('myCart', JSON.stringify(cart));
+            alert(name + " added to Cart 🛒");
+        }
+
+        function toggleWishlist(name, price, image) {
+            let wishlist = JSON.parse(localStorage.getItem('myWishlist')) || [];
+            let existsIndex = wishlist.findIndex(item => item.name === name);
+            if (existsIndex > -1) {
+                wishlist.splice(existsIndex, 1);
+                alert("Removed from Wishlist 💔");
+            } else {
+                wishlist.push({ name: name, price: price, image: image });
+                alert("Added to Wishlist ❤️");
+            }
+            localStorage.setItem('myWishlist', JSON.stringify(wishlist));
+        }
+    </script>
+
+</body>
+
+</html>

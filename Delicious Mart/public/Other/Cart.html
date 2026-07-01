@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | Delicious Mart</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #00b894;
+            --primary-hover: #00a885;
+            --primary-light: rgba(0, 184, 148, 0.1);
+            --gradient: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            --danger: #ff6b6b;
+            --dark: #1c1c1c;
+            --gray: #6c757d;
+            --light-bg: #f8fafb;
+            --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        /* Page Title */
+        .page-header {
+            text-align: center;
+            padding: 30px 20px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .page-header h1 i {
+            color: var(--primary);
+        }
+
+        .page-header p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        /* Cart Container */
+        .cart-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* Cart Items */
+        .cart-items-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cart-item-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .cart-item-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--gradient);
+            border-radius: 20px 0 0 20px;
+        }
+
+        .cart-item-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .item-image {
+            width: 90px;
+            height: 90px;
+            border-radius: 16px;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .item-info .price-per-item {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .item-info .item-subtotal {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 8px;
+        }
+
+        /* Quantity Controls */
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 4px;
+            gap: 2px;
+        }
+
+        .qty-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: white;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .qty-btn:active {
+            transform: scale(0.95);
+        }
+
+        .qty-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        /* Delete Button */
+        .delete-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 12px;
+            color: var(--danger);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: var(--danger);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Bill Summary Card */
+        .bill-summary-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+            position: sticky;
+            top: 100px;
+        }
+
+        .bill-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px dashed #eee;
+        }
+
+        .bill-header i {
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .bill-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+
+        .bill-row .label {
+            color: var(--gray);
+        }
+
+        .bill-row .value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .bill-row.discount .value {
+            color: var(--primary);
+        }
+
+        .bill-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #eee, transparent);
+            margin: 20px 0;
+        }
+
+        .bill-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: var(--primary-light);
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .bill-total-row .label {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .bill-total-row .value {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Checkout Button */
+        .checkout-btn {
+            width: 100%;
+            padding: 18px 24px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 184, 148, 0.3);
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 184, 148, 0.4);
+        }
+
+        .checkout-btn:active {
+            transform: translateY(0);
+        }
+
+        .checkout-btn i {
+            transition: transform 0.3s;
+        }
+
+        .checkout-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Empty Cart */
+        .empty-cart {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 30px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .empty-cart-icon {
+            width: 120px;
+            height: 120px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+        }
+
+        .empty-cart-icon i {
+            font-size: 3.5rem;
+            color: var(--primary);
+        }
+
+        .empty-cart h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .empty-cart p {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-bottom: 30px;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .shop-now-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 184, 148, 0.3);
+        }
+
+        .shop-now-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 184, 148, 0.4);
+        }
+
+        /* Savings Badge */
+        .savings-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .savings-badge i {
+            color: #28a745;
+            font-size: 1.1rem;
+        }
+
+        .savings-badge span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #155724;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+
+            .bill-summary-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .cart-item-card {
+                flex-wrap: wrap;
+                padding: 16px;
+            }
+
+            .item-image {
+                width: 70px;
+                height: 70px;
+            }
+
+            .item-info {
+                flex: 1;
+                min-width: 120px;
+            }
+
+            .qty-controls {
+                order: 3;
+                margin-top: 12px;
+            }
+
+            .delete-btn {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                width: 32px;
+                height: 32px;
+            }
+
+            .cart-item-card::before {
+                display: none;
+            }
+
+            .bill-summary-card {
+                padding: 20px;
+            }
+        }
+
+        /* Mobile Menu Styles */
+        @media (max-width: 768px) {
+            .navbar {
+                padding-left: 10px !important;
+            }
+
+            .nav-text {
+                display: none;
+            }
+        }
+
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+        }
+
+        .mobile-menu-overlay.active {
+            display: block;
+        }
+
+        .mobile-slide-menu {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            z-index: 2001;
+            transition: 0.3s;
+            box-shadow: 5px 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-slide-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .menu-logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .mobile-menu-close {
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu-nav {
+            padding: 15px 0;
+        }
+
+        .mobile-menu-nav a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 25px;
+            color: #444;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .mobile-menu-nav a:hover,
+        .mobile-menu-nav a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .mobile-menu-nav a i {
+            font-size: 1.1rem;
+            width: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Mobile Slide Menu -->
+    <div class="mobile-slide-menu" id="mobileSlideMenu">
+        <div class="mobile-menu-header">
+            <div class="menu-logo"><i class="fas fa-shopping-basket"></i> Delicious Mart</div>
+            <div class="mobile-menu-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></div>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="../menu.html"><i class="fas fa-store"></i> All Products</a>
+            <a href="Wishlist.html"><i class="far fa-heart"></i> Wishlist</a>
+            <a href="Cart.html" class="active"><i class="fas fa-shopping-cart"></i> Cart</a>
+            <a href="Order.html"><i class="fas fa-receipt"></i> My Orders</a>
+            <a href="Profile.html"><i class="fas fa-user"></i> Profile</a>
+            <a href="Contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            <a href="../auth/login.html" id="mobileAuthLink"><i class="fas fa-sign-in-alt"></i> Login</a>
+
+            <div style="border-top: 2px solid #eee; margin: 15px 20px; padding-top: 15px;">
+                <p style="font-size: 0.8rem; color: #999; margin-bottom: 10px; padding: 0 5px;">Switch Platform</p>
+            </div>
+            <a href="../../../Delicious Food/public/index.html"
+                style="background: linear-gradient(135deg, #ff5200, #ff8c00); color: white; margin: 0 15px; border-radius: 12px; font-weight: 600;">
+                <i class="fas fa-utensils"></i> Delicious Food
+            </a>
+        </nav>
+    </div>
+
+    <!-- Header -->
+    <header class="header-container">
+        <nav class="navbar">
+            <div class="hamburger-menu" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <a href="../index.html" class="logo"><i class="fas fa-shopping-basket"></i> Delicious Mart</a>
+
+            <div class="nav-options">
+                <a href="Wishlist.html" class="icon-link">
+                    <i class="far fa-heart"></i>
+                </a>
+                <a href="../index.html" class="icon-link">
+                    <i class="fas fa-home"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1><i class="fas fa-shopping-cart"></i> My Cart</h1>
+        <p id="cartSubtitle">Fresh groceries waiting for you</p>
+    </div>
+
+    <!-- Cart Content -->
+    <div class="cart-container" id="cartContent">
+        <!-- Dynamic content rendered by JS -->
+    </div>
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileSlideMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Check Auth for mobile menu
+        function checkAuth() {
+            const user = JSON.parse(localStorage.getItem('martUser'));
+            const mobileAuthLink = document.getElementById('mobileAuthLink');
+            if (user && mobileAuthLink) {
+                mobileAuthLink.innerHTML = `<i class="fas fa-sign-out-alt"></i> Logout`;
+                mobileAuthLink.href = '#';
+                mobileAuthLink.onclick = () => { localStorage.removeItem('martUser'); window.location.reload(); return false; };
+            }
+        }
+        checkAuth();
+
+        // Cart Data
+        let cart = JSON.parse(localStorage.getItem('martCart')) || [];
+
+        function renderCart() {
+            const container = document.getElementById('cartContent');
+            const subtitle = document.getElementById('cartSubtitle');
+
+            if (cart.length === 0) {
+                subtitle.textContent = 'Your cart is empty';
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">
+                            <i class="fas fa-shopping-basket"></i>
+                        </div>
+                        <h2>Your cart is empty</h2>
+                        <p>Looks like you haven't added any delicious groceries yet!</p>
+                        <a href="../index.html" class="shop-now-btn">
+                            <i class="fas fa-store"></i> Start Shopping
+                        </a>
+                    </div>`;
+                return;
+            }
+
+            // Calculate totals
+            let subtotal = 0;
+            let itemsHtml = cart.map((item, index) => {
+                const itemTotal = item.price * item.qty;
+                subtotal += itemTotal;
+                return `
+                    <div class="cart-item-card">
+                        <img src="${item.image}" class="item-image" onerror="this.src='https://via.placeholder.com/90?text=Product'" alt="${item.name}">
+                        <div class="item-info">
+                            <h4>${item.name}</h4>
+                            <p class="price-per-item">₹${item.price} per item</p>
+                            <p class="item-subtotal">₹${itemTotal}</p>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="updateQty(${index}, -1)">−</button>
+                            <span class="qty-value">${item.qty}</span>
+                            <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+                        </div>
+                        <button class="delete-btn" onclick="removeItem(${index})" title="Remove item">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>`;
+            }).join('');
+
+            const deliveryFee = 40;
+            const platformFee = 5;
+            const total = subtotal + deliveryFee + platformFee;
+            const itemCount = cart.reduce((acc, item) => acc + item.qty, 0);
+
+            subtitle.textContent = `${cart.length} item${cart.length > 1 ? 's' : ''} in your cart`;
+
+            container.innerHTML = `
+                <div class="cart-items-wrapper">
+                    ${itemsHtml}
+                </div>
+
+                <div class="bill-summary-card">
+                    <div class="bill-header">
+                        <i class="fas fa-receipt"></i>
+                        <h3>Order Summary</h3>
+                    </div>
+
+                    <div class="savings-badge">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Free delivery on orders above ₹500!</span>
+                    </div>
+
+                    <div class="bill-row">
+                        <span class="label">Item Total (${itemCount} items)</span>
+                        <span class="value">₹${subtotal}</span>
+                    </div>
+                    <div class="bill-row">
+                        <span class="label">Delivery Fee</span>
+                        <span class="value">₹${deliveryFee}</span>
+                    </div>
+                    <div class="bill-row">
+                        <span class="label">Platform Fee</span>
+                        <span class="value">₹${platformFee}</span>
+                    </div>
+
+                    <div class="bill-divider"></div>
+
+                    <div class="bill-total-row">
+                        <span class="label">Total Amount</span>
+                        <span class="value">₹${total}</span>
+                    </div>
+
+                    <button class="checkout-btn" onclick="goCheckout(${total})">
+                        Proceed to Checkout <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>`;
+        }
+
+        function updateQty(index, change) {
+            if (cart[index].qty + change <= 0) {
+                removeItem(index);
+            } else {
+                cart[index].qty += change;
+                localStorage.setItem('martCart', JSON.stringify(cart));
+                renderCart();
+            }
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('martCart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function goCheckout(amount) {
+            const btn = document.querySelector('.checkout-btn');
+            const originalText = btn.innerHTML;
+            
+            // Interaction Lock
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Processing...`;
+            btn.style.opacity = '0.7';
+            btn.style.cursor = 'not-allowed';
+
+            localStorage.setItem('cartTotal', amount);
+            const user = JSON.parse(localStorage.getItem('martUser'));
+            
+            setTimeout(() => { // Simulate API check / loading
+                if (!user) {
+                    alert("Please login to continue!");
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                    btn.style.opacity = '1';
+                    btn.style.cursor = 'pointer';
+                    window.location.href = "../auth/login.html";
+                    return;
+                }
+                window.location.href = "Check-out.html";
+            }, 600); // Small delay to show spinner
+        }
+
+        renderCart();
+    </script>
+</body>
+
+</html>

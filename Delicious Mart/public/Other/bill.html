@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Receipt | Delicious Mart</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: #f4f5f8;
+        color: #1c1c1c;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+
+      .receipt-wrapper {
+        max-width: 500px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.08));
+      }
+
+      /* --- THE RECEIPT PAPER --- */
+      .invoice-card {
+        background: #ffffff;
+        padding: 40px 35px;
+        position: relative;
+        z-index: 2;
+        overflow: hidden;
+        display: none;
+        /* Jagged TOP edge effect */
+        clip-path: polygon(
+          0% 10px,
+          2% 0%,
+          4% 10px,
+          6% 0%,
+          8% 10px,
+          10% 0%,
+          12% 10px,
+          14% 0%,
+          16% 10px,
+          18% 0%,
+          20% 10px,
+          22% 0%,
+          24% 10px,
+          26% 0%,
+          28% 10px,
+          30% 0%,
+          32% 10px,
+          34% 0%,
+          36% 10px,
+          38% 0%,
+          40% 10px,
+          42% 0%,
+          44% 10px,
+          46% 0%,
+          48% 10px,
+          50% 0%,
+          52% 10px,
+          54% 0%,
+          56% 10px,
+          58% 0%,
+          60% 10px,
+          62% 0%,
+          64% 10px,
+          66% 0%,
+          68% 10px,
+          70% 0%,
+          72% 10px,
+          74% 0%,
+          76% 10px,
+          78% 0%,
+          80% 10px,
+          82% 0%,
+          84% 10px,
+          86% 0%,
+          88% 10px,
+          90% 0%,
+          92% 10px,
+          94% 0%,
+          96% 10px,
+          98% 0%,
+          100% 10px,
+          100% calc(100% - 10px),
+          /* Jagged BOTTOM edge effect */ 98% 100%,
+          96% calc(100% - 10px),
+          94% 100%,
+          92% calc(100% - 10px),
+          90% 100%,
+          88% calc(100% - 10px),
+          86% 100%,
+          84% calc(100% - 10px),
+          82% 100%,
+          80% calc(100% - 10px),
+          78% 100%,
+          76% calc(100% - 10px),
+          74% 100%,
+          72% calc(100% - 10px),
+          70% 100%,
+          68% calc(100% - 10px),
+          66% 100%,
+          64% calc(100% - 10px),
+          62% 100%,
+          60% calc(100% - 10px),
+          58% 100%,
+          56% calc(100% - 10px),
+          54% 100%,
+          52% calc(100% - 10px),
+          50% 100%,
+          48% calc(100% - 10px),
+          46% 100%,
+          44% calc(100% - 10px),
+          42% 100%,
+          40% calc(100% - 10px),
+          38% 100%,
+          36% calc(100% - 10px),
+          34% 100%,
+          32% calc(100% - 10px),
+          30% 100%,
+          28% calc(100% - 10px),
+          26% 100%,
+          24% calc(100% - 10px),
+          22% 100%,
+          20% calc(100% - 10px),
+          18% 100%,
+          16% calc(100% - 10px),
+          14% 100%,
+          12% calc(100% - 10px),
+          10% 100%,
+          8% calc(100% - 10px),
+          6% 100%,
+          4% calc(100% - 10px),
+          2% 100%,
+          0% calc(100% - 10px)
+        );
+      }
+
+      .receipt-header {
+        text-align: center;
+        border-bottom: 2px dashed #eee;
+        padding-bottom: 25px;
+        margin-bottom: 25px;
+        position: relative;
+      }
+
+      .success-tick {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #00d2a8, #00b894);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        margin: 0 auto 20px;
+        box-shadow: 0 10px 20px rgba(0, 184, 148, 0.3);
+        animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        80% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .receipt-header h2 {
+        font-size: 1.5rem;
+        color: #1a1a1a;
+        margin-bottom: 5px;
+        font-weight: 700;
+      }
+
+      .receipt-header p {
+        color: #777;
+        font-size: 0.9rem;
+      }
+
+      /* Order Info */
+      .order-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 25px;
+        font-size: 0.9rem;
+        color: #555;
+        background: #f0fdf9;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #d1fae5;
+      }
+      .order-info div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .info-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #999;
+      }
+      .info-val {
+        font-weight: 600;
+        color: #333;
+      }
+
+      /* Item List */
+      .item-list {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px dashed #eee;
+      }
+
+      .item-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        font-size: 0.95rem;
+      }
+
+      .item-name {
+        color: #2c3e50;
+        font-weight: 500;
+        flex: 2;
+      }
+      .item-qty {
+        color: #7f8c8d;
+        font-size: 0.85rem;
+        flex: 1;
+        text-align: center;
+      }
+      .item-price {
+        color: #2c3e50;
+        font-weight: 600;
+        flex: 1;
+        text-align: right;
+      }
+
+      /* Totals */
+      .totals-section {
+        padding-top: 10px;
+      }
+
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 0;
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      .grand-total {
+        margin-top: 10px;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #00b894;
+      }
+
+      /* Footer inside receipt */
+      .receipt-footer {
+        margin-top: 35px;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #888;
+      }
+      .barcode-placeholder {
+        height: 40px;
+        width: 80%;
+        margin: 15px auto 0;
+        background-image: repeating-linear-gradient(
+          to right,
+          transparent,
+          transparent 2px,
+          #333 2px,
+          #333 5px,
+          transparent 5px,
+          transparent 10px,
+          #333 10px,
+          #333 14px
+        );
+        opacity: 0.5;
+      }
+
+      /* Action Buttons Wrapper */
+      .action-btns {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 30px;
+        display: none;
+      }
+
+      .btn {
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #00d2a8 0%, #00b894 100%);
+        color: white;
+        box-shadow: 0 10px 20px rgba(0, 184, 148, 0.2);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 25px rgba(0, 184, 148, 0.3);
+      }
+
+      .btn-outline {
+        background: white;
+        border: 2px solid #ddd;
+        color: #555;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .btn-outline:hover {
+        border-color: #00b894;
+        color: #00b894;
+        transform: translateY(-3px);
+      }
+
+      /* Error State */
+      .error-state {
+        display: none;
+        text-align: center;
+        padding: 50px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .error-state i {
+        font-size: 4rem;
+        color: #a4ecd8;
+        margin-bottom: 20px;
+      }
+
+      @media print {
+        body {
+          background: white;
+          padding: 0;
+        }
+        .receipt-wrapper {
+          box-shadow: none;
+          filter: none;
+        }
+        .action-btns {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="receipt-wrapper">
+      <div class="invoice-card" id="invoiceContent">
+        <div class="receipt-header">
+          <div class="success-tick"><i class="fas fa-check"></i></div>
+          <h2>Payment Successful!</h2>
+          <p>Thank you for shopping at <strong>Delicious Mart</strong></p>
+        </div>
+
+        <div class="order-info">
+          <div>
+            <span class="info-label">Order ID</span>
+            <span class="info-val" id="orderId">#12345</span>
+          </div>
+          <div style="text-align: right">
+            <span class="info-label">Date & Time</span>
+            <span class="info-val" id="orderDate">Oct 24, 2025</span>
+          </div>
+        </div>
+
+        <div class="item-list" id="itemList"></div>
+
+        <div class="totals-section">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="subTotalAmt">₹0</span>
+          </div>
+          <div class="total-row">
+            <span>Delivery Fee</span>
+            <span>₹0</span>
+          </div>
+          <div class="total-row">
+            <span>Payment Method</span>
+            <span id="paymentMethod" style="text-transform: uppercase"
+              >UPI</span
+            >
+          </div>
+          <div class="grand-total">
+            <span>Total Paid</span>
+            <span id="totalAmt">₹0</span>
+          </div>
+        </div>
+
+        <div class="receipt-footer">
+          <p>
+            Delivery Address:
+            <span style="font-weight: 500; color: #333" id="customerAddr"
+              >...</span
+            >
+          </p>
+          <div class="barcode-placeholder"></div>
+        </div>
+      </div>
+
+      <div class="action-btns" id="actionBtns">
+        <a href="../index.html" class="btn btn-outline"
+          ><i class="fas fa-home"></i> Continue Shopping</a
+        >
+        <button onclick="window.print()" class="btn btn-primary">
+          <i class="fas fa-print"></i> Download Receipt
+        </button>
+      </div>
+
+      <div class="error-state" id="errorContent">
+        <i class="fas fa-file-invoice"></i>
+        <h3>Invoice Not Found</h3>
+        <p style="color: #777; margin-bottom: 25px">
+          It seems you haven't placed an order yet.
+        </p>
+        <a
+          href="../index.html"
+          class="btn btn-primary"
+          style="display: inline-flex; width: fit-content; margin: 0 auto"
+          >Return to Home</a
+        >
+      </div>
+    </div>
+
+    <script>
+      function fireConfetti() {
+        var duration = 3 * 1000;
+        var animationEnd = Date.now() + duration;
+        var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+        function randomInRange(min, max) {
+          return Math.random() * (max - min) + min;
+        }
+        var interval = setInterval(function () {
+          var timeLeft = animationEnd - Date.now();
+          if (timeLeft <= 0) {
+            return clearInterval(interval);
+          }
+          var particleCount = 50 * (timeLeft / duration);
+          confetti(
+            Object.assign({}, defaults, {
+              particleCount,
+              origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+            }),
+          );
+          confetti(
+            Object.assign({}, defaults, {
+              particleCount,
+              origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+            }),
+          );
+        }, 250);
+      }
+
+      const orderData = JSON.parse(localStorage.getItem("currentOrder"));
+
+      if (orderData) {
+        document.getElementById("invoiceContent").style.display = "block";
+        document.getElementById("actionBtns").style.display = "flex";
+        document.getElementById("errorContent").style.display = "none";
+
+        fireConfetti();
+
+        document.getElementById("orderId").innerText =
+          "#" +
+          (orderData.id
+            ? orderData.id.slice(-6).toUpperCase()
+            : Math.floor(Math.random() * 100000) + 100000);
+
+        const dateObj = orderData.date ? new Date(orderData.date) : new Date();
+        document.getElementById("orderDate").innerText =
+          dateObj.toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          }) +
+          " " +
+          dateObj.toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+
+        document.getElementById("paymentMethod").innerText =
+          orderData.method || "Online";
+        document.getElementById("customerAddr").innerText = orderData.address;
+        document.getElementById("totalAmt").innerText = "₹" + orderData.total;
+        document.getElementById("subTotalAmt").innerText =
+          "₹" + orderData.total;
+
+        let itemsHtml = "";
+        if (orderData.items && orderData.items.length > 0) {
+          orderData.items.forEach((item) => {
+            itemsHtml += `
+                        <div class="item-row">
+                            <span class="item-name">${item.name}</span>
+                            <span class="item-qty">x${item.qty}</span>
+                            <span class="item-price">₹${item.price * item.qty}</span>
+                        </div>
+                    `;
+          });
+        } else {
+          itemsHtml = `<div class="item-row"><span class="item-name">Items not found</span></div>`;
+        }
+        document.getElementById("itemList").innerHTML = itemsHtml;
+      } else {
+        document.getElementById("invoiceContent").style.display = "none";
+        document.getElementById("actionBtns").style.display = "none";
+        document.getElementById("errorContent").style.display = "block";
+      }
+    </script>
+  </body>
+</html>

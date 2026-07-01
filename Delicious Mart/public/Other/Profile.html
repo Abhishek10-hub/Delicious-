@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Delicious Mart</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f5f8;
+        }
+
+        /* --- LAYOUT --- */
+        .profile-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* --- USER CARD (LEFT) --- */
+        .user-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            position: sticky;
+            top: 100px;
+        }
+
+        .card-header-bg {
+            height: 100px;
+            background: linear-gradient(135deg, #00b894, #00cec9);
+        }
+
+        .user-avatar {
+            width: 90px;
+            height: 90px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #00b894;
+            margin: -45px auto 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 4px solid white;
+        }
+
+        .card-body {
+            padding: 0 25px 25px;
+        }
+
+        .user-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .user-email {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 20px;
+            word-break: break-all;
+        }
+
+        /* Modern Logout Button */
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #ffebee;
+            color: #ff4757;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #ff4757;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* --- ORDER HISTORY (RIGHT) --- */
+        .history-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            min-height: 400px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f4f5f8;
+        }
+
+        .section-header h2 {
+            font-size: 1.4rem;
+            color: #333;
+        }
+
+        /* Order Items */
+        .order-card {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+        }
+
+        .order-card:hover {
+            border-color: #00b894;
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.08);
+        }
+
+        .order-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .order-icon {
+            width: 50px;
+            height: 50px;
+            background: #f1f2f6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        .order-details h4 {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .order-details p {
+            font-size: 0.85rem;
+            color: #888;
+            margin: 0;
+        }
+
+        .order-right {
+            text-align: right;
+        }
+
+        .order-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-Pending {
+            background: #fff3e0;
+            color: #ff9800;
+        }
+
+        .status-Packed {
+            background: #e3f2fd;
+            color: #0984e3;
+        }
+
+        .status-Delivered {
+            background: #e0fdf4;
+            color: #00b894;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        @media(max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .user-card {
+                position: static;
+            }
+
+            .order-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .order-right {
+                text-align: left;
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Mobile Slide Menu -->
+    <div class="mobile-slide-menu" id="mobileSlideMenu">
+        <div class="mobile-menu-header">
+            <div class="menu-logo"><i class="fas fa-shopping-basket"></i> Delicious Mart</div>
+            <div class="mobile-menu-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></div>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="../menu.html"><i class="fas fa-store"></i> All Products</a>
+            <a href="Wishlist.html"><i class="far fa-heart"></i> Wishlist</a>
+            <a href="Cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+            <a href="Order.html"><i class="fas fa-receipt"></i> My Orders</a>
+            <a href="Profile.html" class="active"><i class="fas fa-user"></i> Profile</a>
+            <a href="Contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            <a href="../auth/login.html" id="mobileAuthLink"><i class="fas fa-sign-in-alt"></i> Login</a>
+        </nav>
+    </div>
+
+    <header class="header-container">
+        <nav class="navbar">
+            <div class="hamburger-menu" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <a href="../index.html" class="logo">
+                <i class="fas fa-shopping-basket"></i> Delicious Mart
+            </a>
+
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search products...">
+            </div>
+
+            <div class="nav-options">
+                <div class="search-trigger" onclick="toggleMobileSearch()">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <a href="Wishlist.html" class="icon-link">
+                    <i class="far fa-heart"></i>
+                    <span class="nav-text">Wishlist</span>
+                </a>
+
+                <a href="Cart.html" class="icon-link">
+                    <div style="position:relative;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount" class="cart-badge">0</span>
+                    </div>
+                    <span class="nav-text">Cart</span>
+                </a>
+
+                <div id="authSection">
+                    <a href="../auth/login.html" class="icon-link">
+                        <div class="desktop-auth">
+                            <button class="animated-button">
+                                <span class="text">Login</span>
+                                <span class="circle"></span>
+                                <svg viewBox="0 0 24 24" class="arr-1" fill="currentColor">
+                                    <path
+                                        d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="mobile-search-bar" id="mobileSearchBar">
+            <div class="mobile-search-input-box">
+                <i class="fas fa-search" style="color:#999;"></i>
+                <input type="text" id="mobileSearch" placeholder="Search products...">
+            </div>
+        </div>
+    </header>
+
+    <div class="profile-container">
+
+        <div class="user-card">
+            <div class="card-header-bg"></div>
+            <div class="user-avatar"><i class="fas fa-user"></i></div>
+            <div class="card-body">
+                <h2 class="user-name" id="dispName">Guest User</h2>
+                <p class="user-email" id="dispEmail">Not Logged In</p>
+
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Sign Out
+                </button>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <div class="section-header">
+                <h2>Order History</h2>
+                <span id="orderCount"
+                    style="background:#f1f2f6; padding:5px 10px; border-radius:10px; font-size:0.85rem; font-weight:600; color:#666;">0
+                    Orders</span>
+            </div>
+
+            <div id="orderList">
+                <p style="text-align:center; color:#999; padding:20px;">
+                    <i class="fas fa-spinner fa-spin"></i> Loading...
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:3001/api";
+        const user = JSON.parse(localStorage.getItem('martUser'));
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileSlideMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Toggle Mobile Search
+        function toggleMobileSearch() {
+            const searchBar = document.getElementById('mobileSearchBar');
+            searchBar.style.display = searchBar.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Update Cart Count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('martCart')) || [];
+            document.getElementById('cartCount').innerText = cart.length;
+        }
+        updateCartCount();
+
+        // Check Auth and update header
+        function checkAuth() {
+            const mobileAuthLink = document.getElementById('mobileAuthLink');
+            const authSection = document.getElementById('authSection');
+
+            if (user) {
+                if (mobileAuthLink) {
+                    mobileAuthLink.innerHTML = `<i class="fas fa-sign-out-alt"></i> Logout`;
+                    mobileAuthLink.href = '#';
+                    mobileAuthLink.onclick = () => { logout(); return false; };
+                }
+                if (authSection) {
+                    authSection.innerHTML = `
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <div class="desktop-auth" style="display:flex; align-items:center; gap:15px;">
+                                <a href="Profile.html" style="font-weight: 600; color: #333; text-decoration:none;">
+                                    Hi, ${user.name.split(' ')[0]}
+                                </a>
+                                <button class="animated-button" onclick="logout()">
+                                    <span class="text">Logout</span>
+                                    <span class="circle"></span>
+                                    <svg viewBox="0 0 24 24" class="arr-1" fill="currentColor">
+                                        <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>`;
+                }
+            }
+        }
+        checkAuth();
+
+        if (user) {
+            document.getElementById('dispName').innerText = user.name;
+            document.getElementById('dispEmail').innerText = user.email;
+            loadOrderHistory();
+        } else {
+            // Redirect if not logged in
+            window.location.href = "../auth/login.html";
+        }
+
+        function logout() {
+            localStorage.removeItem('martUser');
+            window.location.href = "../index.html";
+        }
+
+        async function loadOrderHistory() {
+            const list = document.getElementById('orderList');
+            const countLabel = document.getElementById('orderCount');
+
+            try {
+                // Fetch user's orders using the user-specific endpoint
+                const res = await fetch(`${API_URL}/user/orders/${encodeURIComponent(user.email)}`);
+                if (!res.ok) throw new Error("Server Error");
+
+                const myOrders = await res.json();
+
+                // Show Count
+                countLabel.innerText = `${myOrders.length} Orders`;
+
+                if (myOrders.length === 0) {
+                    list.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-shopping-bag"></i>
+                            <h3>No orders yet</h3>
+                            <p>Looks like you haven't bought any groceries.</p>
+                            <a href="../index.html" style="color:#00b894; font-weight:600; margin-top:10px; display:inline-block;">Start Shopping</a>
+                        </div>`;
+                    return;
+                }
+
+                // Show Newest First (already sorted by server, but reversing for safety)
+                myOrders.reverse();
+
+                let html = '';
+                myOrders.forEach(order => {
+                    const date = order.date ? new Date(order.date).toLocaleDateString("en-US", { year: 'numeric', month: 'short', day: 'numeric' }) : 'N/A';
+                    const status = order.status || 'Pending';
+                    const orderId = order._id ? order._id.slice(-6).toUpperCase() : 'N/A';
+                    const itemCount = order.items ? order.items.length : 0;
+                    const total = order.total || 0;
+
+                    html += `
+                        <div class="order-card">
+                            <div class="order-left">
+                                <div class="order-icon">
+                                    <i class="fas fa-receipt"></i>
+                                </div>
+                                <div class="order-details">
+                                    <h4>Order #${orderId}</h4>
+                                    <p>${date} • ${itemCount} Items</p>
+                                </div>
+                            </div>
+                            <div class="order-right">
+                                <div class="order-price">₹${total}</div>
+                                <span class="status-badge status-${status}">${status}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                list.innerHTML = html;
+
+            } catch (err) {
+                console.error("Order Load Error:", err);
+                list.innerHTML = `<div class="empty-state" style="color:#ff4757;">
+                    <i class="fas fa-wifi"></i>
+                    <h3>Connection Error</h3>
+                    <p>Make sure the Mart Server (Port 3001) is running.</p>
+                </div>`;
+            }
+        }
+    </script>
+</body>
+
+</html>

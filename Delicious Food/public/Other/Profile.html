@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Delicious</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #ff5200;
+            --primary-hover: #e04800;
+            --bg-body: #f4f5f8;
+            --dark: #1c1c1c;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- HEADER --- */
+        .header-container {
+            background: white;
+            padding: 15px 5%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* --- PROFILE LAYOUT --- */
+        .profile-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        /* --- LEFT: USER CARD --- */
+        .user-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+
+        .avatar-box {
+            width: 100px;
+            height: 100px;
+            background: #fff5eb;
+            color: var(--primary);
+            font-size: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            border: 2px solid var(--primary);
+        }
+
+        .user-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .user-email {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .stat-item h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0;
+        }
+
+        .stat-item span {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* ANIMATED LOGOUT BUTTON */
+        .animated-button {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 10px 30px;
+            border: 2px solid transparent;
+            font-size: 14px;
+            background-color: inherit;
+            border-radius: 100px;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary);
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .animated-button svg {
+            position: absolute;
+            width: 20px;
+            fill: var(--primary);
+            z-index: 9;
+            transition: all 0.8s;
+        }
+
+        .animated-button .arr-1 {
+            right: 16px;
+        }
+
+        .animated-button .arr-2 {
+            left: -25%;
+        }
+
+        .animated-button .circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 0.8s;
+        }
+
+        .animated-button .text {
+            position: relative;
+            z-index: 1;
+            transform: translateX(-12px);
+            transition: all 0.8s;
+        }
+
+        .animated-button:hover {
+            box-shadow: 0 0 0 12px transparent;
+            color: #ffffff;
+        }
+
+        .animated-button:hover .arr-1 {
+            right: -25%;
+        }
+
+        .animated-button:hover .arr-2 {
+            left: 16px;
+        }
+
+        .animated-button:hover .text {
+            transform: translateX(12px);
+        }
+
+        .animated-button:hover svg {
+            fill: #ffffff;
+        }
+
+        .animated-button:hover .circle {
+            width: 220px;
+            height: 220px;
+            opacity: 1;
+        }
+
+        /* --- RIGHT: ORDER HISTORY --- */
+        .orders-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            transition: 0.3s;
+        }
+
+        .order-card:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .order-info h4 {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .order-info p {
+            color: #777;
+            font-size: 0.85rem;
+            margin-bottom: 2px;
+        }
+
+        .order-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #e8f5e9;
+            color: #27ae60;
+            margin-top: 5px;
+        }
+
+        .view-btn {
+            padding: 8px 18px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .view-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .empty-history i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        @media(max-width: 800px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .view-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-container">
+        <a href="../index.html" class="logo"><i class="fas fa-utensils"></i> Delicious</a>
+        <div class="nav-links">
+            <a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+            <a href="Cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Cart</a>
+        </div>
+    </header>
+
+    <div class="profile-container">
+
+        <aside class="user-card">
+            <div class="avatar-box"><i class="fas fa-user"></i></div>
+            <h3 class="user-name" id="profileName">Guest</h3>
+            <p class="user-email" id="profileEmail">Please Login</p>
+
+            <div class="stat-row">
+                <div class="stat-item">
+                    <h4 id="orderCount">0</h4>
+                    <span>Orders</span>
+                </div>
+                <div class="stat-item">
+                    <h4>0</h4>
+                    <span>Reviews</span>
+                </div>
+            </div>
+
+            <button class="animated-button" onclick="logout()">
+                <svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z">
+                    </path>
+                </svg>
+                <span class="text">Logout</span>
+                <span class="circle"></span>
+                <svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z">
+                    </path>
+                </svg>
+            </button>
+        </aside>
+
+        <main class="orders-section">
+            <h2><i class="fas fa-history" style="color:var(--primary);"></i> Order History</h2>
+            <div id="ordersList">
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        // ✅ 1. FIXED: USING CORRECT KEY 'foodUser'
+        const user = JSON.parse(localStorage.getItem('foodUser'));
+
+        if (user) {
+            document.getElementById('profileName').innerText = user.name;
+            document.getElementById('profileEmail').innerText = user.email;
+        } else {
+            // Redirect if not logged in
+            window.location.href = "../auth/login.html";
+        }
+
+        // 2. FIXED LOGOUT
+        function logout() {
+            localStorage.removeItem('foodUser');
+            window.location.href = "../index.html";
+        }
+
+        // 3. LOAD ORDERS (Supports both history array and single last order)
+        function loadOrders() {
+            // Check for both 'orderHistory' OR 'lastOrder'
+            let history = JSON.parse(localStorage.getItem('orderHistory')) || [];
+            const lastOrder = JSON.parse(localStorage.getItem('lastOrder'));
+
+            // If we have a lastOrder but it's not in history, let's show it!
+            if (lastOrder && history.length === 0) {
+                history.push(lastOrder);
+            }
+
+            const container = document.getElementById('ordersList');
+            const countLabel = document.getElementById('orderCount');
+
+            // Update Count
+            countLabel.innerText = history.length;
+
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-history">
+                        <i class="fas fa-receipt"></i>
+                        <p>No orders yet.</p>
+                        <a href="../index.html" class="view-btn" style="margin-top:10px; display:inline-block;">Browse Menu</a>
+                    </div>`;
+                return;
+            }
+
+            // Loop through orders and display
+            container.innerHTML = history.map(order => `
+                <div class="order-card">
+                    <div class="order-info">
+                        <h4>Order ${order.id || '#New'}</h4>
+                        <p><i class="far fa-calendar-alt"></i> ${new Date(order.date).toLocaleDateString()}</p>
+                        <p>Total: <strong>₹${order.total}</strong> • ${order.items.length} Items</p>
+                        <span class="order-status">${order.status || 'Processing'}</span>
+                    </div>
+                    <button class="view-btn" onclick="viewInvoice('${order.id}')">
+                        View Invoice <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // 4. VIEW INVOICE ACTION
+        function viewInvoice(orderId) {
+            // Since we rely on 'lastOrder' for the invoice page usually
+            // We ensure it's set before redirecting
+            const history = JSON.parse(localStorage.getItem('orderHistory')) || [];
+            const lastOrder = JSON.parse(localStorage.getItem('lastOrder'));
+
+            // If the order clicked is the Last Order, we are good.
+            if (lastOrder && lastOrder.id === orderId) {
+                window.location.href = "Bill.html";
+                return;
+            }
+
+            // If it's an older order, we might need to set it as current (advanced feature)
+            // For now, simple redirect
+            window.location.href = "Bill.html";
+        }
+
+        // Initialize
+        loadOrders();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Delicious Food</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #ff5200;
+            --primary-hover: #e04800;
+            --dark: #1c1c1c;
+            --gray-text: #666;
+            --bg-body: #f4f5f8;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        /* --- HEADER --- */
+        .header-container {
+            background-color: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 auto;
+            background: #f1f2f5;
+            border-radius: 50px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-container input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .search-container i {
+            color: #999;
+        }
+
+        .nav-options {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-shrink: 0;
+        }
+
+        .icon-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--gray-text);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .icon-link i {
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .nav-text {
+            font-weight: 600;
+        }
+
+        .icon-link:hover i {
+            color: var(--primary);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: red;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .btn-login-main {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .mobile-auth-icon {
+            display: none;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .search-trigger {
+            display: none;
+            font-size: 1.20rem;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            display: none;
+            font-size: 1.5rem;
+            color: #333;
+            cursor: pointer;
+            padding: 5px;
+            transition: 0.3s;
+        }
+
+        .hamburger-menu:hover {
+            color: var(--primary);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Mobile Slide Menu */
+        .mobile-slide-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+            transition: left 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .mobile-slide-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), #ff8c00);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-menu-header .menu-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-menu-close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu-nav {
+            padding: 20px 0;
+        }
+
+        .mobile-menu-nav a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #333;
+            transition: 0.3s;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-menu-nav a:hover {
+            background: #fff5f0;
+            color: var(--primary);
+        }
+
+        .mobile-menu-nav a i {
+            width: 24px;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .mobile-menu-nav a.active {
+            background: #fff5f0;
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Mobile Search Bar */
+        .mobile-search-bar {
+            display: none;
+            width: 100%;
+            background: white;
+            padding: 15px 5%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .mobile-search-input-box {
+            background: #f1f2f5;
+            border-radius: 10px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .mobile-search-input-box input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), #ff8c00);
+            padding: 50px 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* --- CATEGORY FILTER --- */
+        .category-section {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 30px 5% 0;
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 0 20px;
+            scrollbar-width: none;
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-chip {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-chip:hover,
+        .category-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 82, 0, 0.3);
+        }
+
+        .category-chip i {
+            font-size: 1.1rem;
+        }
+
+        /* --- MENU GRID --- */
+        .menu-section {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 30px 5% 80px;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .menu-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        #resultCount {
+            font-size: 0.95rem;
+            color: var(--gray-text);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        /* Food Card */
+        .food-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .food-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.3s;
+        }
+
+        .wishlist-btn:hover {
+            transform: scale(1.15);
+        }
+
+        .wishlist-btn i {
+            font-size: 1.1rem;
+            color: #bbb;
+            transition: 0.3s;
+        }
+
+        .wishlist-btn:hover i {
+            color: #ff3e6c;
+        }
+
+        .wishlist-btn.active i {
+            color: #ff3e6c;
+        }
+
+        .card-content {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-content h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .card-content .category-tag {
+            font-size: 0.8rem;
+            color: var(--gray-text);
+            margin-bottom: 10px;
+        }
+
+        .card-content .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn {
+            margin-top: auto;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 82, 0, 0.3);
+        }
+
+        /* Empty State */
+        .empty-menu {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .empty-menu i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .empty-menu h3 {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .empty-menu p {
+            color: var(--gray-text);
+        }
+
+        /* Loading */
+        .loading-spinner {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px;
+        }
+
+        .loading-spinner i {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .toast-box {
+            background-color: var(--primary);
+            color: white;
+            padding: 14px 25px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 10px 25px rgba(252, 128, 25, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            min-width: 280px;
+            transform: translateX(120%);
+            transition: transform 0.4s;
+        }
+
+        .toast-box.show {
+            transform: translateX(0);
+        }
+
+        .toast-box.success {
+            background-color: #27ae60;
+        }
+
+        /* FOOTER */
+        .footer-container {
+            background-color: #121212;
+            color: #e0e0e0;
+            padding: 70px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 18px;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #a4a4a4;
+            transition: 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+            padding-left: 6px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: #2a2a2a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            margin-top: 50px;
+            padding-top: 25px;
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .navbar {
+                padding: 12px 15px;
+                gap: 0;
+                justify-content: space-between;
+            }
+
+            .hamburger-menu {
+                display: block;
+                order: 1;
+            }
+
+            .logo {
+                order: 2;
+                flex: 0;
+                font-size: 1.4rem;
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .search-container {
+                display: none;
+            }
+
+            .nav-options {
+                order: 3;
+                display: flex;
+                gap: 0;
+                align-items: center;
+            }
+
+            .nav-options .icon-link,
+            .nav-options .nav-text,
+            .desktop-auth,
+            #authSection {
+                display: none !important;
+            }
+
+            .mobile-auth-icon {
+                display: none;
+            }
+
+            .search-trigger {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                background: #f1f2f5;
+                border-radius: 50%;
+                font-size: 1.1rem;
+                color: #333;
+                transition: 0.3s;
+            }
+
+            .search-trigger:hover {
+                background: var(--primary);
+                color: white;
+            }
+
+            .mobile-slide-menu,
+            .mobile-menu-overlay {
+                display: block;
+            }
+
+            .page-header {
+                padding: 35px 5%;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .food-card img {
+                height: 150px;
+            }
+
+            .card-content {
+                padding: 12px;
+            }
+
+            .card-content h3 {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .food-card img {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Mobile Slide Menu -->
+    <div class="mobile-slide-menu" id="mobileSlideMenu">
+        <div class="mobile-menu-header">
+            <div class="menu-logo"><i class="fas fa-utensils"></i> Delicious</div>
+            <div class="mobile-menu-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></div>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="menu.html" class="active"><i class="fas fa-utensils"></i> Menu</a>
+            <a href="Other/Wishlist.html"><i class="far fa-heart"></i> Wishlist</a>
+            <a href="Other/Cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+            <a href="Other/Order.html"><i class="fas fa-receipt"></i> My Orders</a>
+            <a href="Other/Profile.html"><i class="fas fa-user"></i> Profile</a>
+            <a href="Other/Contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            <a href="auth/login.html" id="mobileAuthLink"><i class="fas fa-sign-in-alt"></i> Login</a>
+        </nav>
+    </div>
+
+    <header class="header-container">
+        <nav class="navbar">
+            <div class="hamburger-menu" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <a href="index.html" class="logo"><i class="fas fa-utensils"></i> Delicious</a>
+
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="headerSearch" placeholder="Search for food..." oninput="searchFood(this.value)">
+            </div>
+
+            <div class="nav-options">
+                <div class="search-trigger" onclick="toggleMobileSearch()"><i class="fas fa-search"></i></div>
+
+                <a href="Other/Wishlist.html" class="icon-link">
+                    <i class="far fa-heart"></i><span class="nav-text">Wishlist</span>
+                </a>
+
+                <a href="Other/Cart.html" class="icon-link">
+                    <div style="position:relative;">
+                        <i class="fas fa-shopping-cart"></i><span id="cartCount" class="cart-badge">0</span>
+                    </div>
+                    <span class="nav-text">Cart</span>
+                </a>
+
+                <div id="authSection">
+                    <a href="auth/login.html" class="icon-link">
+                        <div class="desktop-auth"><button class="btn-login-main">Login</button></div>
+                        <i class="fas fa-user-circle mobile-auth-icon"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="mobile-search-bar" id="mobileSearchBar">
+            <div class="mobile-search-input-box">
+                <i class="fas fa-search" style="color:#999;"></i>
+                <input type="text" id="mobileSearch" placeholder="Search for food..." oninput="searchFood(this.value)">
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1><i class="fas fa-utensils"></i> Our Menu</h1>
+        <p>Explore our delicious collection of cuisines</p>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="category-section">
+        <div class="category-scroll" id="categoryScroll">
+            <div class="category-chip active" onclick="filterCategory('all')">
+                <i class="fas fa-th-large"></i> All
+            </div>
+            <div class="category-chip" onclick="filterCategory('Pizza')">
+                <i class="fas fa-pizza-slice"></i> Pizza
+            </div>
+            <div class="category-chip" onclick="filterCategory('Burger')">
+                <i class="fas fa-hamburger"></i> Burger
+            </div>
+            <div class="category-chip" onclick="filterCategory('Chinese')">
+                <i class="fas fa-bowl-rice"></i> Chinese
+            </div>
+            <div class="category-chip" onclick="filterCategory('Indian')">
+                <i class="fas fa-pepper-hot"></i> Indian
+            </div>
+            <div class="category-chip" onclick="filterCategory('Dessert')">
+                <i class="fas fa-ice-cream"></i> Dessert
+            </div>
+            <div class="category-chip" onclick="filterCategory('Drinks')">
+                <i class="fas fa-glass-martini-alt"></i> Drinks
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section">
+        <div class="menu-header">
+            <h2>All Items</h2>
+            <span id="resultCount">Loading...</span>
+        </div>
+        <div class="menu-grid" id="menuGrid">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading delicious items...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Delicious Food</h3>
+                <p style="color:#a4a4a4;">Your favorite food, delivered fast and fresh.</p>
+                <div class="social-icons" style="margin-top:20px;">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="Other/Cart.html">Cart</a></li>
+                    <li><a href="Other/Contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="Other/Privacy.html">Privacy Policy</a></li>
+                    <li><a href="Other/T&C.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p style="color:#a4a4a4;"><i class="fas fa-envelope" style="margin-right:8px;"></i>
+                    support@deliciousfood.com</p>
+                <p style="color:#a4a4a4;"><i class="fas fa-phone" style="margin-right:8px;"></i> +91 1234567890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Delicious Food. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let allFoodItems = [];
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileSlideMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Toggle Mobile Search
+        function toggleMobileSearch() {
+            const searchBar = document.getElementById('mobileSearchBar');
+            const searchInput = document.getElementById('mobileSearch');
+            if (searchBar.style.display === 'block') {
+                searchBar.style.display = 'none';
+            } else {
+                searchBar.style.display = 'block';
+                searchInput.focus();
+            }
+        }
+
+        // Update Cart Count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('myCart')) || [];
+            document.getElementById('cartCount').innerText = cart.length;
+        }
+        updateCartCount();
+
+        // Load Food Items from API
+        async function loadFoodItems() {
+            const grid = document.getElementById('menuGrid');
+            try {
+                const response = await fetch(`${API_URL}/admin/all-food`);
+                if (response.ok) {
+                    allFoodItems = await response.json();
+                    renderMenu(allFoodItems);
+                } else {
+                    grid.innerHTML = `<div class="empty-menu"><i class="fas fa-exclamation-circle"></i><h3>Error Loading Menu</h3><p>Please try again later.</p></div>`;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                grid.innerHTML = `<div class="empty-menu"><i class="fas fa-wifi"></i><h3>Connection Error</h3><p>Make sure the server is running.</p></div>`;
+            }
+        }
+
+        // Render Menu Items
+        function renderMenu(items) {
+            const grid = document.getElementById('menuGrid');
+            const wishlist = JSON.parse(localStorage.getItem('myWishlist')) || [];
+
+            document.getElementById('resultCount').innerText = `${items.length} items found`;
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="empty-menu"><i class="fas fa-search"></i><h3>No Items Found</h3><p>Try a different search or category.</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(item => {
+                const isWishlisted = wishlist.some(w => w.name === item.name);
+                return `
+                    <div class="food-card">
+                        <button class="wishlist-btn ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist('${item.name}', ${item.price}, '${item.image}', this)">
+                            <i class="${isWishlisted ? 'fas' : 'far'} fa-heart"></i>
+                        </button>
+                        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/300x200?text=Food'">
+                        <div class="card-content">
+                            <h3>${item.name}</h3>
+                            <span class="category-tag"><i class="fas fa-tag"></i> ${item.category || 'Food'}</span>
+                            <div class="price">₹${item.price}</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('${item.name}', ${item.price}, '${item.image}')">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Filter by Category
+        function filterCategory(category) {
+            currentCategory = category;
+
+            // Update active chip
+            document.querySelectorAll('.category-chip').forEach(chip => chip.classList.remove('active'));
+            event.target.closest('.category-chip').classList.add('active');
+
+            // Update header
+            document.querySelector('.menu-header h2').innerText = category === 'all' ? 'All Items' : category;
+
+            applyFilters();
+        }
+
+        // Search Food
+        function searchFood(query) {
+            searchQuery = query.toLowerCase();
+            applyFilters();
+        }
+
+        // Apply both category and search filters
+        function applyFilters() {
+            let filtered = allFoodItems;
+
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(item =>
+                    item.category && item.category.toLowerCase() === currentCategory.toLowerCase()
+                );
+            }
+
+            if (searchQuery) {
+                filtered = filtered.filter(item =>
+                    item.name.toLowerCase().includes(searchQuery) ||
+                    (item.category && item.category.toLowerCase().includes(searchQuery))
+                );
+            }
+
+            renderMenu(filtered);
+        }
+
+        // Add to Cart
+        function addToCart(name, price, image) {
+            let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+            let existing = cart.find(i => i.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ name, price, image, qty: 1 });
+            }
+            localStorage.setItem('myCart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(`${name} added to cart!`, 'success');
+        }
+
+        // Toggle Wishlist
+        function toggleWishlist(name, price, image, btn) {
+            let wishlist = JSON.parse(localStorage.getItem('myWishlist')) || [];
+            const index = wishlist.findIndex(w => w.name === name);
+
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                btn.classList.remove('active');
+                btn.querySelector('i').className = 'far fa-heart';
+                showToast('Removed from wishlist');
+            } else {
+                wishlist.push({ name, price, image });
+                btn.classList.add('active');
+                btn.querySelector('i').className = 'fas fa-heart';
+                showToast('Added to wishlist ❤️', 'success');
+            }
+            localStorage.setItem('myWishlist', JSON.stringify(wishlist));
+        }
+
+        // Show Toast
+        function showToast(msg, type = 'info') {
+            let container = document.querySelector('.toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast-box ${type}`;
+            toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i> ${msg}`;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // Check Auth
+        function checkAuth() {
+            const user = JSON.parse(localStorage.getItem('foodUser'));
+            const mobileAuthLink = document.getElementById('mobileAuthLink');
+            const authSection = document.getElementById('authSection');
+
+            if (user) {
+                if (mobileAuthLink) {
+                    mobileAuthLink.innerHTML = `<i class="fas fa-sign-out-alt"></i> Logout`;
+                    mobileAuthLink.href = '#';
+                    mobileAuthLink.onclick = () => { logout(); return false; };
+                }
+                if (authSection) {
+                    authSection.innerHTML = `
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <div class="desktop-auth" style="display:flex; align-items:center; gap:15px;">
+                                <a href="Other/Profile.html" style="font-weight: 600; color: #333;">Hi, ${user.name.split(' ')[0]}</a>
+                                <button class="btn-login-main" onclick="logout()">Logout</button>
+                            </div>
+                        </div>`;
+                }
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('foodUser');
+            window.location.reload();
+        }
+
+        // Initialize
+        checkAuth();
+        loadFoodItems();
+    </script>
+
+</body>
+
+</html>

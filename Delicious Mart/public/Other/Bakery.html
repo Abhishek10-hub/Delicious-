@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery | Delicious Mart</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f7f6;
+        }
+
+
+        .category-hero {
+            position: relative;
+            height: 240px;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1738717201882-9f040c0fe676?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D ');
+            background-size: cover;
+            background-position: center;
+            border-radius: 0 0 30px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* FILTER CHIPS */
+        .filter-scroller {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 0 5% 30px;
+            scrollbar-width: none;
+            justify-content: center;
+        }
+
+        .filter-scroller::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            padding: 8px 22px;
+            background: white;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555;
+            border: 1px solid #eee;
+            cursor: pointer;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .chip:hover,
+        .chip.active {
+            background: #00b894;
+            color: white;
+            border-color: #00b894;
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.3);
+        }
+
+        /* PRODUCT GRID */
+        .mind-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5% 40px;
+        }
+
+        .mind-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 25px;
+        }
+
+        /* PRODUCT CARD */
+        .mind-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eee;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mind-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .mind-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-bottom: 1px solid #f9f9f9;
+        }
+
+        .card-content {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 5px;
+        }
+
+        .card-top h3 {
+            font-size: 1rem;
+            color: #333;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 85%;
+        }
+
+        .wish-icon {
+            color: #ccc;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
+
+        .wish-icon:hover {
+            color: #ff4757;
+        }
+
+        .item-price-tag {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .button-sm {
+            width: 100%;
+            padding: 10px;
+            background: #00b894;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: auto;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .button-sm:hover {
+            background: #008f72;
+        }
+
+        /* SUGGESTIONS */
+        .suggestions-area {
+            background: white;
+            padding: 40px 5% 60px;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 25px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 768px) {
+            .category-hero {
+                height: 200px;
+                border-radius: 0 0 20px 20px;
+            }
+
+            .category-hero h1 {
+                font-size: 2rem;
+            }
+
+            .mind-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .mind-card img {
+                height: 130px;
+            }
+
+            .filter-scroller {
+                justify-content: flex-start;
+                padding-left: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-container">
+        <nav class="navbar">
+            <a href="../index.html" class="logo"><i class="fas fa-shopping-basket"></i> Delicious Mart</a>
+            <div class="search-container"><i class="fas fa-search"></i><input type="text" id="catSearch"
+                    placeholder="Search in Fruits..."></div>
+            <div class="nav-options">
+                <div class="search-trigger" onclick="toggleMobileSearch()"><i class="fas fa-search"></i></div>
+                <a href="Wishlist.html" class="icon-link"><i class="far fa-heart"></i><span
+                        class="nav-text">Wishlist</span></a>
+                <a href="Cart.html" class="icon-link">
+                    <div style="position:relative;"><i class="fas fa-shopping-cart"></i><span id="cartCount"
+                            class="cart-badge">0</span></div><span class="nav-text">Cart</span>
+                </a>
+                <a href="../index.html" class="icon-link"><i class="fas fa-home"></i><span
+                        class="nav-text">Home</span></a>
+            </div>
+        </nav>
+        <div class="mobile-search-bar" id="mobileSearchBar">
+            <div class="mobile-search-input-box"><i class="fas fa-search" style="color:#999;"></i><input type="text"
+                    id="mobileSearch" placeholder="Search fruits..."></div>
+        </div>
+    </header>
+
+    <section class="category-hero">
+        <h1>Oven Fresh Bakery</h1>
+        <p>Bread, Cakes, Pastries and more</p>
+    </section>
+
+    <section class="mind-section">
+        <div class="mind-grid" id="foodGrid">
+            <p style="width:100%; text-align:center; color:#777;">Loading fresh bakery items...</p>
+        </div>
+    </section>
+
+    <div class="suggestions-area">
+        <h2 class="section-title">You might also like</h2>
+        <div class="mind-section" style="padding:0;">
+            <div class="mind-grid" id="suggestionGrid"></div>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script>
+        const API_URL = "http://localhost:3001/api";
+        const PAGE_CATEGORY = 'Bakery'; // ✅ ONLY SHOWS FRUITS
+
+        let allProducts = [];
+
+        function toggleMobileSearch() {
+            const bar = document.getElementById('mobileSearchBar');
+            bar.style.display = (bar.style.display === 'block') ? 'none' : 'block';
+        }
+
+        async function loadProducts() {
+            const grid = document.getElementById('foodGrid');
+            try {
+                const res = await fetch(`${API_URL}/products`);
+                if (!res.ok) throw new Error("API Error");
+                const data = await res.json();
+
+                // 1. FILTER ONLY FRUITS
+                allProducts = data.filter(item => item.category === PAGE_CATEGORY);
+                renderMenu(allProducts);
+
+                // 2. SUGGESTIONS (Anything BUT Fruits)
+                loadSuggestions(data);
+            } catch (err) { grid.innerHTML = `<p style="text-align:center; color:red;">Server Offline</p>`; }
+        }
+
+        function renderMenu(items) {
+            const grid = document.getElementById('foodGrid');
+            grid.innerHTML = '';
+            if (items.length === 0) {
+                grid.innerHTML = `<div style='text-align:center; grid-column:1/-1; padding:40px; color:#777;'><i class="fas fa-apple-alt" style="font-size:3rem; color:#eee;"></i><br>No Fruits found.</div>`;
+                return;
+            }
+            items.forEach(food => { grid.innerHTML += createCard(food); });
+        }
+
+        function loadSuggestions(allData) {
+            const grid = document.getElementById('suggestionGrid');
+            // Show non-fruits in suggestions
+            const others = allData.filter(item => item.category !== PAGE_CATEGORY);
+            const random = others.sort(() => 0.5 - Math.random()).slice(0, 4);
+            grid.innerHTML = '';
+            random.forEach(food => { grid.innerHTML += createCard(food); });
+        }
+
+        function createCard(food) {
+            return `
+                <div class="mind-card">
+                    <img src="${food.image}" onerror="this.src='https://via.placeholder.com/260?text=Fruit'">
+                    <div class="card-content">
+                        <div class="card-top">
+                            <h3 title="${food.name}">${food.name}</h3>
+                            <i class="far fa-heart wish-icon" onclick="toggleWishlist('${food.name}', ${food.price}, '${food.image}')"></i>
+                        </div>
+                        <p class="item-price-tag">₹${food.price}</p>
+                        <button class="button-sm" onclick="addToCart('${food.name}', ${food.price}, '${food.image}')"><i class="fas fa-plus"></i> Add</button>
+                    </div>
+                </div>`;
+        }
+
+        function filterFood(e) {
+            const term = e.target.value.toLowerCase();
+            const filtered = allProducts.filter(i => i.name.toLowerCase().includes(term));
+            renderMenu(filtered);
+        }
+        document.getElementById('catSearch').addEventListener('keyup', filterFood);
+        document.getElementById('mobileSearch').addEventListener('keyup', filterFood);
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('martCart')) || [];
+            document.getElementById('cartCount').innerText = cart.length;
+        }
+
+        function addToCart(name, price, image) {
+            let cart = JSON.parse(localStorage.getItem('martCart')) || [];
+            let existing = cart.find(i => i.name === name);
+            if (existing) existing.qty++; else cart.push({ name, price, image, qty: 1 });
+            localStorage.setItem('martCart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(`${name} added!`);
+        }
+
+        function toggleWishlist(name, price, image) {
+            let wishlist = JSON.parse(localStorage.getItem('martWishlist')) || [];
+            if (wishlist.find(i => i.name === name)) showToast("Already in Wishlist", "info");
+            else { wishlist.push({ name, price, image }); localStorage.setItem('martWishlist', JSON.stringify(wishlist)); showToast("Saved to Wishlist"); }
+        }
+
+        function showToast(msg, type = 'success') {
+            const box = document.createElement('div');
+            box.className = 'toast-box show';
+            box.innerHTML = `<i class="fas fa-check-circle"></i> <span>${msg}</span>`;
+            document.querySelector('.toast-container').appendChild(box);
+            setTimeout(() => { box.classList.remove('show'); setTimeout(() => box.remove(), 400); }, 3000);
+        }
+
+        loadProducts();
+        updateCartCount();
+    </script>
+</body>
+
+</html>

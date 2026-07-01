@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subway | Delicious</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- 1. THEME VARIABLES --- */
+        :root {
+            --primary: #fc8019;
+            --bg-body: #f4f5f8;
+            --bg-card: #ffffff;
+            --text-main: #1c1c1c;
+            --text-sec: #666666;
+            --border: #eeeeee;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #ffffff;
+            --text-sec: #b0b0b0;
+            --border: #333333;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+        }
+
+        /* --- 2. HEADER --- */
+        .header-container {
+            background: var(--bg-card);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-options {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .icon-link {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .icon-link:hover {
+            color: var(--primary);
+        }
+
+        .theme-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-body);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 1.2rem;
+        }
+
+        /* --- 3. BANNER --- */
+        .rest-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('https://b.zmtcdn.com/web_assets/81f3ff974d82520780078ba1cfbd453a1583259680.png');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 10%;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .rest-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .rest-info h1 {
+            font-size: 3rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .rest-info p {
+            color: #ccc;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .rating-box {
+            background-color: #24963f;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- 4. GRID & CARDS --- */
+        .menu-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .section-heading {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 15px;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .mind-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .mind-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mind-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .mind-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .mind-card h3 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .item-price-tag {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .wishlist-btn:hover {
+            transform: scale(1.15);
+            color: red;
+        }
+
+        /* Modern Button */
+        .button {
+            position: relative;
+            width: 100%;
+            height: 45px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--primary);
+            background-color: var(--primary);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: auto;
+        }
+
+        .button .button__text {
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .button .button__icon {
+            position: absolute;
+            right: 0;
+            height: 100%;
+            width: 0;
+            background-color: #e04800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: width 0.3s;
+        }
+
+        .button .svg {
+            width: 24px;
+            stroke: #fff;
+        }
+
+        .button:hover .button__text {
+            color: transparent;
+        }
+
+        .button:hover .button__icon {
+            width: 100%;
+        }
+
+        /* --- 5. PAGINATION --- */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .arrow-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .arrow-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .arrow-btn:disabled {
+            background: var(--bg-body);
+            color: var(--text-sec);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .rest-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+
+            .rest-img {
+                width: 120px;
+                height: 120px;
+            }
+
+            .navbar {
+                flex-direction: row;
+            }
+
+            .nav-options .nav-text {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-container">
+        <nav class="navbar">
+            <a href="/Delicious Food/public/index.html" class="logo"><i class="fas fa-utensils"></i> Delicious</a>
+
+            <div class="nav-options">
+                <div class="theme-btn" onclick="toggleTheme()"><i class="fas fa-moon" id="themeIcon"></i></div>
+                <a href="/Delicious Food/public/index.html" class="icon-link"><i class="fas fa-arrow-left"></i> <span
+                        class="nav-text">Back</span></a>
+                <a href="/Delicious Food/public/Other/Cart.html" class="icon-link"><i class="fas fa-shopping-cart"></i>
+                    <span class="nav-text">Cart</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="rest-banner">
+        <img src="/Delicious Food/public/assets/img/Subway.jpg" alt="Subway" class="rest-img"
+            onerror="this.src='https://via.placeholder.com/150'">
+        <div class="rest-info">
+            <h1>Subway</h1>
+            <p>Subs, Wraps, Salads • New Delhi</p>
+            <div style="display:flex; gap:15px; align-items:center; justify-content: center; flex-wrap: wrap;">
+                <div class="rating-box"><i class="fas fa-star"></i> 4.3</div>
+                <span style="color: #ddd; font-size: 0.9rem;">700+ Ratings</span>
+                <span style="color: #ddd; font-size: 0.9rem;">• 15-20 mins</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <div class="section-heading">
+            <span>Recommended Items</span>
+            <span style="font-size:1rem; font-weight:400; color:var(--text-sec)" id="itemCount">0 Items</span>
+        </div>
+
+        <div class="mind-grid" id="foodGrid"></div>
+
+        <div id="pagination" class="pagination-container"></div>
+    </section>
+
+    <script>
+        // SUBWAY FOOD DATA
+        const subwayFood = [
+            { name: "Veggie Delight Sub", price: 179, image: "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=400&h=300&fit=crop" },
+            { name: "Paneer Tikka Sub", price: 289, image: "https://images.unsplash.com/photo-1554433607-66b5a31b0eda?w=400&h=300&fit=crop" },
+            { name: "Chicken Teriyaki Sub", price: 349, image: "https://images.unsplash.com/photo-1521390188846-e2a3a97453a0?w=400&h=300&fit=crop" },
+            { name: "Aloo Patty Sub", price: 159, image: "https://images.unsplash.com/photo-1619946794135-5bc917a27793?w=400&h=300&fit=crop" },
+            { name: "Tuna Sub", price: 369, image: "https://images.unsplash.com/photo-1539252554453-80ab65ce3586?w=400&h=300&fit=crop" },
+            { name: "Corn & Peas Sub", price: 199, image: "https://images.unsplash.com/photo-1481070555726-e2fe8357b3e3?w=400&h=300&fit=crop" },
+            { name: "Chicken Slice Sub", price: 299, image: "https://images.unsplash.com/photo-1550507992-eb63ffee0847?w=400&h=300&fit=crop" },
+            { name: "Italian BMT Sub", price: 399, image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" },
+            { name: "Paneer Wrap", price: 219, image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" },
+            { name: "Chocolate Chip Cookie", price: 69, image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&h=300&fit=crop" },
+            { name: "Sub of the Day - Veg", price: 149, image: "https://images.unsplash.com/photo-1553909489-cd47e0907980?w=400&h=300&fit=crop" },
+            { name: "Family Combo (4 Subs)", price: 799, image: "https://images.unsplash.com/photo-1481070555726-e2fe8357b3e3?w=400&h=300&fit=crop" }
+        ];
+
+        // PAGINATION LOGIC
+        let currentPage = 1;
+        const itemsPerPage = 6;
+
+        function loadFood() {
+            const grid = document.getElementById('foodGrid');
+            grid.innerHTML = "";
+            document.getElementById('itemCount').innerText = `${subwayFood.length} Items`;
+
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedItems = subwayFood.slice(start, end);
+
+            paginatedItems.forEach(item => {
+                grid.innerHTML += `
+                    <div class="mind-card">
+                        <button class="wishlist-btn" onclick="toggleWishlist('${item.name}', ${item.price}, '${item.image}')">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <img src="${item.image}" onerror="this.src='https://via.placeholder.com/300'">
+                        <div class="card-content">
+                            <h3>${item.name}</h3>
+                            <p class="item-price-tag">₹ ${item.price}</p>
+                            <button type="button" class="button" onclick="addToCart('${item.name}', ${item.price}, '${item.image}')">
+                                <span class="button__text">ADD +</span>
+                                <span class="button__icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" height="24" fill="none" class="svg"><line y2="19" y1="5" x2="12" x1="12"></line><line y2="12" y1="12" x2="19" x1="5"></line></svg></span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            updatePagination();
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(subwayFood.length / itemsPerPage);
+            const container = document.getElementById('pagination');
+
+            if (totalPages <= 1) { container.innerHTML = ''; return; }
+
+            container.innerHTML = `
+                <button class="arrow-btn" onclick="changePage(-1)" ${currentPage === 1 ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <span style="font-weight:600; color:var(--text-main);">Page ${currentPage} of ${totalPages}</span>
+                <button class="arrow-btn" onclick="changePage(1)" ${currentPage === totalPages ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+        }
+
+        function changePage(dir) {
+            currentPage += dir;
+            loadFood();
+            document.querySelector('.menu-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // UTILS
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            if (isDark) { body.removeAttribute('data-theme'); localStorage.setItem('siteTheme', 'light'); }
+            else { body.setAttribute('data-theme', 'dark'); localStorage.setItem('siteTheme', 'dark'); }
+            updateIcon();
+        }
+
+        function updateIcon() {
+            const icon = document.getElementById('themeIcon');
+            if (document.body.getAttribute('data-theme') === 'dark') { icon.classList.remove('fa-moon'); icon.classList.add('fa-sun'); }
+            else { icon.classList.remove('fa-sun'); icon.classList.add('fa-moon'); }
+        }
+
+        if (localStorage.getItem('siteTheme') === 'dark') { document.body.setAttribute('data-theme', 'dark'); updateIcon(); }
+
+        function addToCart(name, price, image) {
+            let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+            let existing = cart.find(item => item.name === name);
+            if (existing) existing.qty++;
+            else cart.push({ name, price, image, qty: 1 });
+            localStorage.setItem('myCart', JSON.stringify(cart));
+            alert(name + " added to Cart 🛒");
+        }
+
+        function toggleWishlist(name, price, image) {
+            let wishlist = JSON.parse(localStorage.getItem('myWishlist')) || [];
+            let existsIndex = wishlist.findIndex(item => item.name === name);
+            if (existsIndex > -1) { wishlist.splice(existsIndex, 1); alert("Removed from Wishlist 💔"); }
+            else { wishlist.push({ name, price, image }); alert("Added to Wishlist ❤️"); }
+            localStorage.setItem('myWishlist', JSON.stringify(wishlist));
+        }
+
+        loadFood();
+    </script>
+
+</body>
+
+</html>
